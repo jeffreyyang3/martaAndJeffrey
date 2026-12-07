@@ -1,0 +1,28 @@
+---
+import { guests } from "../lib/guests";
+---
+
+<span
+  hidden
+  data-identity-list={JSON.stringify(guests.map((g) => [g.key, g.name]))}
+></span>
+<script>
+  import { selectedGuest } from "../scripts/guest-session";
+  function update() {
+    const guest = selectedGuest();
+    document
+      .querySelectorAll<HTMLElement>("[data-guest-name]")
+      .forEach((el) => {
+        el.dataset.fallback ??= el.textContent || "";
+        el.textContent = guest?.name ?? el.dataset.fallback;
+      });
+    document
+      .querySelectorAll<HTMLElement>("[data-selected-only]")
+      .forEach((el) => (el.hidden = !guest));
+    document
+      .querySelectorAll<HTMLElement>("[data-unselected-only]")
+      .forEach((el) => (el.hidden = !!guest));
+  }
+  update();
+  window.addEventListener("pageshow", update);
+</script>

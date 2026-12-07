@@ -1,0 +1,54 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import photo from "../assets/couple.jpg";
+import copy from "../data/couple.json";
+import wedding from "../data/wedding.json";
+---
+
+<Layout title="About the Couple">
+  <article class="reading">
+    <p class="eyebrow">About the couple</p>
+    <h1>{wedding.names}</h1>
+    <p>{copy.intro}</p>
+    <figure>
+      <Image
+        src={photo}
+        alt={copy.photoAlt}
+        widths={[480, 800, 1100]}
+        sizes="(max-width: 700px) 90vw, 660px"
+        format="webp"
+        quality={75}
+      />
+      <figcaption>Illustrative wedding portrait</figcaption>
+    </figure>
+    <h2>A note of thanks</h2>
+    <p>{copy.thanks}</p>
+    <p class="signature">
+      With love, <br />
+      {wedding.names}
+    </p>
+  </article>
+</Layout>
+<style>
+  figure {
+    margin: 2rem 0;
+  }
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: saturate(0.65);
+  }
+  figcaption {
+    font-size: 0.78rem;
+    margin-top: 0.45rem;
+    color: #57685e;
+  }
+  .signature {
+    font:
+      italic 1.4rem/1.5 Georgia,
+      serif;
+    color: #425d4b;
+  }
+</style>

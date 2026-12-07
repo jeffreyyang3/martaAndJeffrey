@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 92">
+<defs>
+<linearGradient id="w0" x1="0" y1="1" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop stop-color="#788c79"/><stop offset=".56" stop-color="#a0ad97"/><stop offset="1" stop-color="#788c79"/></linearGradient>
+<linearGradient id="w1" x1="0" y1="1" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop stop-color="#9ba991"/><stop offset=".56" stop-color="#c6cbbb"/><stop offset="1" stop-color="#9ba991"/></linearGradient>
+<linearGradient id="w2" x1="0" y1="1" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop stop-color="#879b8d"/><stop offset=".56" stop-color="#b0beb0"/><stop offset="1" stop-color="#879b8d"/></linearGradient>
+<linearGradient id="w3" x1="0" y1="1" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop stop-color="#778f80"/><stop offset=".56" stop-color="#b6c1ae"/><stop offset="1" stop-color="#778f80"/></linearGradient>
+<linearGradient id="w4" x1="0" y1="1" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop stop-color="#a4b1a3"/><stop offset=".56" stop-color="#d0d4c1"/><stop offset="1" stop-color="#a4b1a3"/></linearGradient>
+<linearGradient id="w5" x1="0" y1="1" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop stop-color="#869485"/><stop offset=".56" stop-color="#b2bba3"/><stop offset="1" stop-color="#869485"/></linearGradient>
+<linearGradient id="w6" x1="0" y1="1" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop stop-color="#71877d"/><stop offset=".56" stop-color="#a5b6ae"/><stop offset="1" stop-color="#71877d"/></linearGradient>
+<g id="leaf"><path d="M0 0 C12 -12 12 -36 41 -46 C66 -56 90 -31 100 0 C94 28 62 55 38 43 C16 36 11 9 0 0Z" stroke-width="1.4"/><path d="M0 0 Q40 -7 94 0 M26 -3 Q41 -13 48 -31 M46 -4 Q58 8 66 23" fill="none" stroke="#637b64" stroke-opacity=".38" stroke-width="1.4"/></g></defs>
+<g opacity="0.94"><path d="M12 84 C27 69 48 29 65 11" fill="none" stroke="#798267" stroke-width="1.7" stroke-linecap="round"/>
+<g transform="translate(14.5 81.3) rotate(-110.1) scale(0.217 0.118)"><use href="#leaf" fill="url(#w2)" stroke="#879b8d"/></g>
+<g transform="translate(14.5 81.3) rotate(6.3) scale(0.254 0.139)"><use href="#leaf" fill="url(#w6)" stroke="#71877d"/></g>
+<g transform="translate(25.7 66.7) rotate(-135.2) scale(0.211 0.149)"><use href="#leaf" fill="url(#w1)" stroke="#9ba991"/></g>
+<g transform="translate(25.7 66.7) rotate(2.6) scale(0.204 0.121)"><use href="#leaf" fill="url(#w3)" stroke="#778f80"/></g>
+<g transform="translate(37.8 48.6) rotate(-134.4) scale(0.144 0.095)"><use href="#leaf" fill="url(#w3)" stroke="#778f80"/></g>
+<g transform="translate(37.8 48.6) rotate(23.7) scale(0.153 0.094)"><use href="#leaf" fill="url(#w3)" stroke="#778f80"/></g>
+<g transform="translate(50.1 30.1) rotate(-98.3) scale(0.114 0.089)"><use href="#leaf" fill="url(#w4)" stroke="#a4b1a3"/></g>
+<g transform="translate(50.1 30.1) rotate(-10.2) scale(0.133 0.080)"><use href="#leaf" fill="url(#w1)" stroke="#9ba991"/></g>
+<g transform="translate(62.2 14.2) rotate(-128.5) scale(0.083 0.052)"><use href="#leaf" fill="url(#w0)" stroke="#788c79"/></g>
+<g transform="translate(62.2 14.2) rotate(-6.8) scale(0.083 0.054)"><use href="#leaf" fill="url(#w3)" stroke="#778f80"/></g>
+<g transform="translate(65.0 11.0) rotate(-49.3) scale(0.055 0.033)"><use href="#leaf" fill="url(#w0)" stroke="#788c79"/></g>
+</g>
+<g opacity="0.78"><path d="M24 69 C31 55 26 36 23 26" fill="none" stroke="#798267" stroke-width="1.7" stroke-linecap="round"/>
+<g transform="translate(25.0 66.6) rotate(-130.3) scale(0.131 0.092)"><use href="#leaf" fill="url(#w5)" stroke="#869485"/></g>
+<g transform="translate(25.0 66.6) rotate(-11.4) scale(0.133 0.090)"><use href="#leaf" fill="url(#w0)" stroke="#788c79"/></g>
+<g transform="translate(27.2 46.0) rotate(-171.6) scale(0.107 0.074)"><use href="#leaf" fill="url(#w0)" stroke="#788c79"/></g>
+<g transform="translate(27.2 46.0) rotate(-32.6) scale(0.092 0.053)"><use href="#leaf" fill="url(#w6)" stroke="#71877d"/></g>
+<g transform="translate(23.5 27.7) rotate(-173.8) scale(0.049 0.029)"><use href="#leaf" fill="url(#w2)" stroke="#879b8d"/></g>
+<g transform="translate(23.5 27.7) rotate(-34.1) scale(0.057 0.040)"><use href="#leaf" fill="url(#w0)" stroke="#788c79"/></g>
+<g transform="translate(23.0 26.0) rotate(-106.2) scale(0.036 0.022)"><use href="#leaf" fill="url(#w0)" stroke="#788c79"/></g>
+</g>
+</svg>

@@ -1,0 +1,53 @@
+---
+import wedding from "../data/wedding.json";
+import Icon from "./Icon.astro";
+import { url } from "../lib/url";
+const links = [
+  ["/", "Welcome", "home"],
+  ["/schedule/", "Schedule", "calendar"],
+  ["/about/", "About the Couple", "heart"],
+  ["/ceremony/", "Ceremony Program", "book"],
+  ["/seating/", "Seating Chart", "seat"],
+];
+const path = Astro.url.pathname;
+---
+
+<div class="identity">
+  <div class="monogram">
+    J<span>&</span>M
+  </div>
+  <div>
+    {wedding.names}
+    <small>{wedding.dateLabel.toUpperCase()}</small>
+  </div>
+</div>
+<div class="navigation-label">WEDDING DAY</div>
+<nav>
+  {links.map(([href, label, icon]) => (
+    <a
+      aria-current={
+        (
+          href === "/"
+            ? path === url("/") || path === url("/welcome/")
+            : path.startsWith(url(href))
+        )
+          ? "page"
+          : undefined
+      }
+      href={url(href === "/" && path !== url("/") ? "/welcome/" : href)}
+    >
+      <Icon name={icon} />
+      {label}
+    </a>
+  ))}
+</nav>
+<div class="sidebar-foot">
+  <Icon name="user" />
+  <div>
+    <strong data-guest-name>Wedding Guest</strong>
+    <a href={url("/?change=1")}>Choose your name</a>
+    <a data-selected-only hidden href={url("/welcome/")}>
+      Your welcome note
+    </a>
+  </div>
+</div>

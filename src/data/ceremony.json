@@ -1,0 +1,21 @@
+{
+  "order": [
+    "Prelude", "Processional", "Welcome and Opening Prayer",
+    "Congregational Hymn — And Can It Be", "Scripture Reading", "Marriage Exhortation",
+    "Exchange of Vows", "Exchange of Rings", "Prayer of Blessing", "Pronouncement of Marriage", "Recessional"
+  ],
+  "hymn": {
+    "title": "And Can It Be",
+    "author": "Charles Wesley",
+    "arrangement": "Enfield",
+    "source": "https://hymnary.org/hymn/PsH/267",
+    "verses": [
+      ["And can it be that I should gain", "an interest in the Savior’s blood?", "Died he for me, who caused his pain–", "for me, who caused his bitter death?", "Amazing love! How can it be", "that you, my Lord, should die for me?"],
+      ["He left his Father’s throne above–", "so free, so infinite his grace–", "emptied himself of all but love,", "and bled for Adam’s helpless race!", "What mercy this, immense and free,", "for, O my God, it found out me!"],
+      ["Long my imprisoned spirit lay", "fast bound in sin and nature’s night.", "Your sunrise turned that night to day;", "I woke– the dungeon flamed with light!", "My chains fell off, your voice I knew;", "I rose, went out, and followed you."],
+      ["No condemnation now I dread,", "for Christ, and all in him, is mine!", "Alive in him, my living Head,", "and clothed in righteousness divine,", "bold I approach the eternal throne", "and claim the crown, through Christ, my own."]
+    ],
+    "refrain": ["Amazing love! How can it be", "that you, my Lord, should die for me?!"],
+    "sequence": [1, "refrain", 2, "refrain", 3, "refrain", 4, "refrain"]
+  }
+}

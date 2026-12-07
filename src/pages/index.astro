@@ -1,0 +1,67 @@
+---
+import wedding from "../data/wedding.json";
+import Layout from "../layouts/Layout.astro";
+import GuestSearch from "../components/GuestSearch.astro";
+import Icon from "../components/Icon.astro";
+import { url } from "../lib/url";
+const shortcuts = [
+  ["calendar", "Schedule", "The day at a glance", "schedule"],
+  ["book", "Ceremony Program", "Follow the service", "ceremony"],
+  ["seat", "Seating Chart", "Find your table", "seating"],
+];
+---
+
+<Layout title="Welcome">
+  <section
+    class="stationery"
+    style={{ "--stationery-art": `url("${url("/assets/eucalyptus.svg")}")` }}
+  >
+    <div class="eyebrow">
+      <i></i>THE WEDDING OF<i></i>
+    </div>
+    <h1>
+      {wedding.names.split(" & ")[0]} <em>&amp;</em>{" "}
+      {wedding.names.split(" & ")[1]}
+    </h1>
+    <div class="wedding-date">{wedding.dateLabel.toUpperCase()}</div>
+  </section>
+  <div class="welcome-grid">
+    <section class="find-panel">
+      <div class="round-icon">
+        <Icon name="user" size={22} />
+      </div>
+      <h2>Welcome, dear guest</h2>
+      <p>
+        We’re so glad you’re here. Find your name below to see your personal
+        welcome note and seating assignment.
+      </p>
+      <GuestSearch />
+      <a class="skip-name" href={url("/schedule/")}>
+        Continue without selecting a name <Icon name="arrow" size={16} />
+      </a>
+    </section>
+    <section class="day-guide">
+      <div class="guide-heading">
+        <Icon name="leaf" size={17} />
+        <span>YOUR DAY GUIDE</span>
+      </div>
+      {shortcuts.map(([icon, title, detail, href]) => (
+        <a href={url("/" + href + "/")}>
+          <div class="guide-icon">
+            <Icon name={icon} />
+          </div>
+          <div>
+            <strong>{title}</strong>
+            <small>{detail}</small>
+          </div>
+          <Icon name="chevron" size={15} />
+        </a>
+      ))}
+    </section>
+  </div>
+  <footer class="signature">
+    <span></span>
+    <img src={url("/assets/sprig.svg")} alt="" width="40" height="40" />
+    <span></span>
+  </footer>
+</Layout>

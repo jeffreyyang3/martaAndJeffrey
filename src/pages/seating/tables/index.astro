@@ -1,0 +1,28 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import { tables } from "../../../lib/guests";
+import { url } from "../../../lib/url";
+import "../../../styles/guest-pages.css";
+---
+
+<Layout title="Table Directory">
+  <section class="guest-page">
+    <a class="back-link" href={url("/seating/")}>
+      ← Seating chart
+    </a>
+    <h1>Table directory</h1>
+    <ul class="table-directory">
+      {tables.map((t) => (
+        <li>
+          <a href={url("/seating/tables/" + t.number + "/")}>
+            <span>Table {t.number}</span>
+            <small>
+              {t.guests.length} {t.guests.length === 1 ? "guest" : "guests"}{" "}
+              <span aria-hidden="true">›</span>
+            </small>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Layout>

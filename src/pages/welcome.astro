@@ -1,0 +1,45 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { guests } from "../lib/guests";
+import { url } from "../lib/url";
+import "../styles/guest-pages.css";
+---
+
+<Layout title="Welcome Note">
+  <article
+    class="guest-page welcome-letter"
+    data-notes={JSON.stringify(guests.map((g) => [g.key, g.name, g.note]))}
+  >
+    <p class="guest-kicker">A note from the couple</p>
+    <h1>
+      Welcome<span data-welcome-name></span>
+    </h1>
+    <div class="letter-rule"></div>
+    <p data-note class="note-text">
+      Thank you for joining us on our wedding day. We’re so glad you’re here.
+    </p>
+    <p class="signature">Jeffrey &amp; Marta</p>
+    <a class="guest-button" href={url("/schedule/")}>
+      View the day’s schedule <span aria-hidden="true">→</span>
+    </a>
+  </article>
+</Layout>
+<script>
+  import { selectedGuest } from "../scripts/guest-session";
+  const temporaryKey = new URLSearchParams(location.hash.slice(1)).get("guest");
+  const notes: [string, string, string][] = JSON.parse(
+    document.querySelector<HTMLElement>("[data-notes]")!.dataset.notes!,
+  );
+  const name = document.querySelector("[data-welcome-name]")!;
+  const note = document.querySelector("[data-note]")!;
+  const generic = note.textContent;
+  function update() {
+    const guest = notes.find(
+      ([key]) => key === (temporaryKey ?? selectedGuest()?.key),
+    );
+    name.textContent = guest ? ", " + guest[1] : "";
+    note.textContent = guest ? guest[2] : generic;
+  }
+  update();
+  window.addEventListener("pageshow", update);
+</script>

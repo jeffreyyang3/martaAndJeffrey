@@ -1,0 +1,80 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { url } from "../lib/url";
+import wedding from "../data/wedding.json";
+import events from "../data/schedule.json";
+---
+
+<Layout title="Schedule">
+  <article class="reading">
+    <p class="eyebrow">
+      <time datetime={wedding.date}>{wedding.dateLabel}</time>
+    </p>
+    <h1>Wedding day schedule</h1>
+    <p>We’re so glad you’re here to celebrate with us.</p>
+    <ol class="timeline" role="list">
+      {events.map((event) => (
+        <li>
+          <span class="event-time">{event.time}</span>
+          <div class="event">
+            <h2>{event.title}</h2>
+            {event.link && (
+              <a href={url(event.link)}>
+                {event.linkText} <span aria-hidden="true">→</span>
+              </a>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </article>
+</Layout>
+<style>
+  .timeline {
+    margin: 2.4rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .timeline li {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+  }
+  .event-time {
+    font-size: 0.83rem;
+    letter-spacing: 0.04em;
+    padding-top: 0.35rem;
+    font-variant-numeric: tabular-nums;
+    color: #52695b;
+  }
+  .event {
+    position: relative;
+    border-left: 1px solid #c4d1c7;
+    padding: 0 0 1.8rem 1.5rem;
+  }
+  .event::before {
+    content: "";
+    position: absolute;
+    left: -5px;
+    top: 0.6rem;
+    width: 9px;
+    height: 9px;
+    background: #607f6b;
+    border: 2px solid white;
+    outline: 1px solid #90a896;
+    border-radius: 50%;
+    box-sizing: border-box;
+  }
+  li:last-child .event {
+    border-color: transparent;
+  }
+  .event h2 {
+    font-size: clamp(1.25rem, 3vw, 1.6rem);
+    margin: 0;
+  }
+  .event a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+  }
+</style>

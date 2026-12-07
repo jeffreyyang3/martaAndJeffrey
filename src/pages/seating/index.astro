@@ -1,0 +1,61 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { guests } from "../../lib/guests";
+import { url } from "../../lib/url";
+import GuestSearch from "../../components/GuestSearch.astro";
+import "../../styles/guest-pages.css";
+---
+
+<Layout title="Seating Chart">
+  <section class="guest-page">
+    <p class="guest-kicker">The reception</p>
+    <h1>Seating chart</h1>
+    <section
+      class="assignment"
+      data-assignments={JSON.stringify(guests.map((g) => [g.key, g.table]))}
+      data-tables={url("/seating/tables/")}
+    >
+      <div data-unselected-only>
+        <h2>Your seat at the table</h2>
+        <p>Choose your name to see where you’re sitting.</p>
+        <a class="guest-link" href={url("/?change=1")}>
+          Find my name <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div data-selected-only hidden>
+        <p class="guest-kicker" data-guest-name></p>
+        <h2>
+          Table <span data-table></span>
+        </h2>
+        <a class="guest-link" data-my-table href={url("/seating/tables/")}>
+          See my table guests <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+    <section>
+      <h2>Find a friend</h2>
+      <p>Search the guest list to find someone’s table.</p>
+      <GuestSearch mode="friend" />
+    </section>
+    <a class="directory-link" href={url("/seating/tables/")}>
+      Browse all tables <span aria-hidden="true">→</span>
+    </a>
+  </section>
+</Layout>
+<script>
+  import { selectedGuest } from "../../scripts/guest-session";
+  function update() {
+    const root = document.querySelector<HTMLElement>("[data-assignments]")!;
+    const assignments: [string, number][] = JSON.parse(
+      root.dataset.assignments!,
+    );
+    const entry = assignments.find(([key]) => key === selectedGuest()?.key);
+    if (entry) {
+      root.querySelector("[data-table]")!.textContent = String(entry[1]);
+      root.querySelector<HTMLAnchorElement>("[data-my-table]")!.href =
+        root.dataset.tables! + entry[1] + "/";
+    }
+  }
+  update();
+  window.addEventListener("pageshow", update);
+</script>

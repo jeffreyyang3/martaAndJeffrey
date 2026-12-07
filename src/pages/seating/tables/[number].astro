@@ -1,0 +1,49 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import { tables } from "../../../lib/guests";
+import { url } from "../../../lib/url";
+import "../../../styles/guest-pages.css";
+export function getStaticPaths() {
+  return tables.map((table) => ({
+    params: { number: String(table.number) },
+    props: { table },
+  }));
+}
+const { table } = Astro.props;
+---
+
+<Layout title={"Table " + table.number}>
+  <section class="guest-page">
+    <a class="back-link" href={url("/seating/tables/")}>
+      ← All tables
+    </a>
+    <h1>Table {table.number}</h1>
+    <p>
+      {table.guests.length} {table.guests.length === 1 ? "guest" : "guests"} at
+      this table
+    </p>
+    <ul class="table-guests">
+      {table.guests.map((guest) => (
+        <li data-table-guest={guest.key}>
+          {guest.name}
+          <small hidden>Your seat</small>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Layout>
+<script>
+  import { selectedGuest } from "../../../scripts/guest-session";
+  function update() {
+    const guest = selectedGuest();
+    document
+      .querySelectorAll<HTMLElement>("[data-table-guest]")
+      .forEach((el) => {
+        const mine = guest?.key === el.dataset.tableGuest;
+        el.classList.toggle("own-seat", mine);
+        el.querySelector("small")!.hidden = !mine;
+      });
+  }
+  update();
+  window.addEventListener("pageshow", update);
+</script>

@@ -1,0 +1,89 @@
+---
+import {url} from "../lib/url";
+import transitionScript from "../scripts/transitions.ts?worker&url";
+import Sidebar from "../components/Sidebar.astro";
+import wedding from "../data/wedding.json";
+import GuestSession from "../components/GuestSession.astro";
+import Icon from "../components/Icon.astro";
+import "../styles/global.css";
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <script is:inline type="module" {...{ blocking: "render" }} src={transitionScript}></script>
+    <style is:inline>@view-transition { navigation: auto; }</style>
+    <link rel="icon" href={url("/assets/sprig.svg")} type="image/svg+xml" />
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f4f7f2" />
+    <title>{title} · Jeffrey &amp; Marta</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <aside class="rail">
+      <Sidebar />
+    </aside>
+    <header>
+      <button
+        id="open-menu"
+        aria-label="Open navigation"
+        aria-controls="drawer"
+      >
+        <Icon name="menu" />
+      </button>
+      <span>{title}</span>
+      <span class="header-date">
+        <Icon name="calendar" size={16} />
+        {new Intl.DateTimeFormat("en-US", {
+          dateStyle: "full",
+          timeZone: "UTC",
+        }).format(new Date(wedding.date))}
+      </span>
+    </header>
+    <dialog id="drawer">
+      <button id="close-menu" aria-label="Close navigation">
+        <Icon name="close" />
+      </button>
+      <Sidebar />
+    </dialog>
+    <noscript>
+      <style>
+        @media (max-width: 760px) {
+          #open-menu {
+            display: none;
+          }
+          .plain-menu {
+            display: block;
+            padding: 0 18px;
+          }
+          .plain-menu summary {
+            padding: 12px 0;
+          }
+          .plain-menu .identity,
+          .plain-menu .navigation-label,
+          .plain-menu .sidebar-foot {
+            display: none;
+          }
+        }
+      </style>
+      <details class="plain-menu">
+        <summary>Wedding day menu</summary>
+        <Sidebar />
+      </details>
+    </noscript>
+    <main id="main">
+      <slot />
+    </main>
+    <GuestSession />
+    <script>
+      import "../scripts/navigation";
+    </script>
+  </body>
+</html>
