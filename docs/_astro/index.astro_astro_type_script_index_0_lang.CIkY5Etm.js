@@ -1,0 +1,1 @@
+import{n as e}from"./guest-session.C_6njKFi.js";function t(){let t=document.querySelector(`[data-assignments]`),n=JSON.parse(t.dataset.assignments).find(([t])=>t===e()?.key);n&&(t.querySelector(`[data-table]`).textContent=String(n[1]),t.querySelector(`[data-my-table]`).href=t.dataset.tables+n[1]+`/`)}t(),window.addEventListener(`pageshow`,t);

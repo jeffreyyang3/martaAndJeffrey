@@ -1,0 +1,1 @@
+import{n as e}from"./guest-session.C_6njKFi.js";function t(){let t=e();document.querySelectorAll(`[data-table-guest]`).forEach(e=>{let n=t?.key===e.dataset.tableGuest;e.classList.toggle(`own-seat`,n),e.querySelector(`small`).hidden=!n})}t(),window.addEventListener(`pageshow`,t);
