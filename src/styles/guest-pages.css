@@ -53,18 +53,13 @@
 .directory-link {
   margin-top: 1.2rem;
 }
-.table-directory,
 .table-guests {
   list-style: none;
   padding: 0;
   margin: 2rem 0;
 }
-.table-directory li,
 .table-guests li {
   border-top: 1px solid #dde5dc;
-}
-.table-directory a,
-.table-guests li {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -72,18 +67,8 @@
   gap: 1rem;
   padding: 0.65rem 0.4rem;
 }
-.table-directory a {
-  text-decoration: none;
-  font:
-    1.3rem Georgia,
-    serif;
-}
-.table-directory small,
 .table-guests small {
   font: 0.875rem system-ui;
-}
-.table-directory small span {
-  margin-left: 0.6rem;
 }
 .own-seat {
   background: #eef5ed;

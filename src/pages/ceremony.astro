@@ -5,7 +5,7 @@ const { hymn } = ceremony;
 ---
 
 <Layout title="Ceremony Program">
-  <article class="reading">
+  <article class="reading ceremony-program">
     <p class="eyebrow">Order of service</p>
     <h1>Ceremony program</h1>
     <a class="jump" href="#hymn">
@@ -13,7 +13,9 @@ const { hymn } = ceremony;
     </a>
     <ol class="order">
       {ceremony.order.map((item) => (
-        <li>{item}</li>
+        <li>
+          {item === "Scripture Reading" ? <a href="#scripture">{item}</a> : item}
+        </li>
       ))}
     </ol>
     <section id="hymn" aria-labelledby="hymn-title">
@@ -36,9 +38,24 @@ const { hymn } = ceremony;
         </div>
       ))}
     </section>
+    <section id="scripture" aria-labelledby="scripture-title">
+      <p class="eyebrow">Scripture reading</p>
+      <h2 id="scripture-title">Ephesians 5:22–33</h2>
+      <p>
+        <a href="https://www.esv.org/verses/Ephesians+5:22%E2%80%9333/">
+          Read the full passage in the ESV
+        </a>
+      </p>
+    </section>
   </article>
 </Layout>
 <style>
+  /* The browser follows the hash links. CSS animates the viewport scroll. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:has(.ceremony-program)) {
+      scroll-behavior: smooth;
+    }
+  }
   .jump {
     display: inline-flex;
     align-items: center;
@@ -60,12 +77,18 @@ const { hymn } = ceremony;
     font: 0.8rem system-ui;
     color: #52695b;
   }
-  #hymn {
+  #hymn,
+  #scripture {
+    /* Leave some space above the section heading after an anchor jump. */
     scroll-margin-top: 6rem;
     background: #f4f7f4;
     padding: clamp(1.25rem, 4vw, 2.4rem);
   }
-  #hymn h2 {
+  #scripture {
+    margin-top: 1.5rem;
+  }
+  #hymn h2,
+  #scripture h2 {
     font-size: 2.2rem;
     margin: 0.4rem 0;
   }

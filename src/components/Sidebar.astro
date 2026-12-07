@@ -10,9 +10,10 @@ const links = [
   ["/seating/", "Seating Chart", "seat"],
 ];
 const path = Astro.url.pathname;
+const { drawer = false } = Astro.props;
 ---
 
-<div class="identity">
+<div class="identity" tabindex={drawer ? -1 : undefined} autofocus={drawer}>
   <div class="monogram">
     J<span>&</span>M
   </div>
@@ -47,7 +48,12 @@ const path = Astro.url.pathname;
     <strong data-guest-name>Wedding Guest</strong>
     <a href={url("/?change=1")}>Choose your name</a>
     <a data-selected-only hidden href={url("/welcome/")}>
-      Your welcome note
+      A note for you
     </a>
+    {import.meta.env.DEV && (
+      <button type="button" data-clear-storage={url("/?change=1")}>
+        Clear local storage
+      </button>
+    )}
   </div>
 </div>

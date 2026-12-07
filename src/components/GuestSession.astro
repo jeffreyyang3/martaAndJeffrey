@@ -25,4 +25,20 @@ import { guests } from "../lib/guests";
   }
   update();
   window.addEventListener("pageshow", update);
+
+  if (import.meta.env.DEV) {
+    document
+      .querySelectorAll<HTMLButtonElement>("[data-clear-storage]")
+      .forEach((button) => {
+        button.addEventListener("click", () => {
+          try {
+            localStorage.clear();
+          } catch {
+            button.textContent = "Local storage is unavailable";
+            return;
+          }
+          window.location.assign(button.dataset.clearStorage!);
+        });
+      });
+  }
 </script>

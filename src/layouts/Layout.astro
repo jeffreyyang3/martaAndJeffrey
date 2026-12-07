@@ -47,11 +47,8 @@ const { title } = Astro.props;
         }).format(new Date(wedding.date))}
       </span>
     </header>
-    <dialog id="drawer">
-      <button id="close-menu" aria-label="Close navigation">
-        <Icon name="close" />
-      </button>
-      <Sidebar />
+    <dialog id="drawer" aria-label="Wedding navigation">
+      <Sidebar drawer />
     </dialog>
     <noscript>
       <style>
