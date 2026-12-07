@@ -24,6 +24,16 @@ BASE_PATH=/martaAndJeffrey npm run preview
 
 Open the printed local address with `/martaAndJeffrey/` appended. For deployment, upload the contents of `dist/` as the GitHub Pages artifact or copy them into the configured Pages publishing branch. Include the generated `.nojekyll` file and the entire `_astro/` directory. For a custom domain served at its root, omit `BASE_PATH`.
 
+For the current `main /docs` setup, stamp the generated site with the same timestamp as the commit that publishes it.
+
+```sh
+pages_commit_time=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+COMMIT_TIME="$pages_commit_time" BASE_PATH=/martaAndJeffrey npm run build -- --outDir docs
+git add -- docs
+GIT_COMMITTER_DATE="$pages_commit_time" git commit --date="$pages_commit_time" -m "Update published site"
+git push origin main
+```
+
 **Publication requires the couple’s approval.** The deployed HTML makes every guest name, seating assignment and welcome note publicly retrievable. This also applies to the source JSON in a public repository. Guest selection personalizes the interface and provides no access control.
 
 ## Content and architecture

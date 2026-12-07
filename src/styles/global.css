@@ -153,6 +153,12 @@ nav a[aria-current] {
   color: var(--green);
   text-decoration: underline;
 }
+.sidebar-commit {
+  display: block;
+  margin-top: 0.65rem;
+  color: var(--muted);
+  font-size: 11px;
+}
 header {
   margin-left: 248px;
   height: 70px;
@@ -189,9 +195,9 @@ main {
 #open-menu {
   display: none;
 }
-#drawer,
+:root,
 #drawer::backdrop {
-  --drawer-duration: 400ms;
+  --navigation-duration: 550ms;
 }
 #drawer {
   position: fixed;
@@ -207,8 +213,8 @@ main {
   opacity: 0;
   transform: translateX(-18px);
   transition:
-    opacity var(--drawer-duration) ease-in-out,
-    transform var(--drawer-duration) ease-in-out;
+    opacity var(--navigation-duration) ease-in-out,
+    transform var(--navigation-duration) ease-in-out;
 }
 #drawer.is-visible {
   opacity: 1;
@@ -224,7 +230,7 @@ main {
 #drawer::backdrop {
   background: transparent;
   backdrop-filter: blur(0);
-  transition: backdrop-filter var(--drawer-duration) ease-in-out;
+  transition: backdrop-filter var(--navigation-duration) ease-in-out;
 }
 #drawer.is-visible::backdrop {
   backdrop-filter: blur(6px);
@@ -382,10 +388,10 @@ main {
   animation: none;
 }
 ::view-transition-old(content) {
-  animation: content-out 400ms ease-in-out both;
+  animation: content-out var(--navigation-duration) ease-in-out both;
 }
 ::view-transition-new(content) {
-  animation: content-in 400ms ease-in-out both;
+  animation: content-in var(--navigation-duration) ease-in-out both;
 }
 html:active-view-transition-type(forward)::view-transition-new(content) {
   --content-offset: 14px;

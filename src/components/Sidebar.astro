@@ -1,6 +1,7 @@
 ---
 import wedding from "../data/wedding.json";
 import Icon from "./Icon.astro";
+import { lastCommit } from "../lib/commit-time";
 import { url } from "../lib/url";
 const links = [
   ["/", "Welcome", "home"],
@@ -55,6 +56,12 @@ const { drawer = false } = Astro.props;
       <button type="button" data-clear-storage={url("/?change=1")}>
         Clear local storage
       </button>
+    )}
+    {lastCommit && (
+      <small class="sidebar-commit">
+        Last commit<br />
+        <time datetime={lastCommit.datetime}>{lastCommit.label}</time>
+      </small>
     )}
   </div>
 </div>
