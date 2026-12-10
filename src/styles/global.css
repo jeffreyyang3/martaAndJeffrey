@@ -199,7 +199,7 @@ main {
   display: none;
 }
 :root {
-  --page-transition-duration: 100ms;
+  --page-transition-duration: 300ms;
   --drawer-transition-duration: 75ms;
 }
 #drawer {
@@ -397,11 +397,11 @@ main {
 }
 ::view-transition-old(content),
 ::view-transition-old(header-title) {
-  animation: page-out var(--page-transition-duration) ease-out both;
+  animation: page-out var(--page-transition-duration) ease-in-out both;
 }
 ::view-transition-new(content),
 ::view-transition-new(header-title) {
-  animation: page-in var(--page-transition-duration) ease-out both;
+  animation: page-in var(--page-transition-duration) ease-in-out both;
 }
 html:active-view-transition-type(seating-push)::view-transition-new(content) {
   --content-offset: 44px;
@@ -415,15 +415,14 @@ html:active-view-transition-type(seating-pop)::view-transition-new(content) {
 html:active-view-transition-type(seating-pop)::view-transition-old(content) {
   --content-offset: 44px;
 }
-/* Fade through the background to keep outgoing and incoming text readable. */
 @keyframes page-in {
-  0%, 40% {
+  from {
     opacity: 0;
     transform: translateX(var(--content-offset, 0px));
   }
 }
 @keyframes page-out {
-  40%, 100% {
+  to {
     opacity: 0;
     transform: translateX(var(--content-offset, 0px));
   }
