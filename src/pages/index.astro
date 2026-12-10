@@ -5,9 +5,9 @@ import GuestSearch from "../components/GuestSearch.astro";
 import Icon from "../components/Icon.astro";
 import { url } from "../lib/url";
 const shortcuts = [
-  ["calendar", "Schedule", "The day at a glance", "schedule"],
-  ["book", "Ceremony Program", "Follow the service", "ceremony"],
-  ["seat", "Seating Chart", "Find your table", "seating"],
+  ["calendar", "Schedule", "schedule"],
+  ["book", "Ceremony Program", "ceremony"],
+  ["seat", "Seating Chart", "seating"],
 ];
 ---
 
@@ -45,7 +45,7 @@ const shortcuts = [
         <Icon name="leaf" size={17} />
         <span>YOUR DAY GUIDE</span>
       </div>
-      {shortcuts.map(([icon, title, detail, href]) => (
+      {shortcuts.map(([icon, title, href]) => (
         <a
           href={url("/" + href + "/")}
           data-prefetch-after-load={
@@ -55,10 +55,7 @@ const shortcuts = [
           <div class="guide-icon">
             <Icon name={icon} />
           </div>
-          <div>
-            <strong>{title}</strong>
-            <small>{detail}</small>
-          </div>
+          <strong>{title}</strong>
           <Icon name="chevron" size={15} />
         </a>
       ))}
