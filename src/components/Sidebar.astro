@@ -56,11 +56,10 @@ const prefetch = drawer ? "tap" : undefined;
     <a data-selected-only hidden href={url("/welcome/")} data-astro-prefetch={prefetch}>
       A note for you
     </a>
-    {import.meta.env.DEV && (
-      <button type="button" data-clear-storage={url("/?change=1")}>
-        Clear local storage
-      </button>
-    )}
+    <button type="button" data-clear-storage={url("/?change=1")}>
+      Reset
+    </button>
+    <small data-offline-status role="status" hidden></small>
     {lastCommit && (
       <small class="sidebar-commit">
         Last commit<br />

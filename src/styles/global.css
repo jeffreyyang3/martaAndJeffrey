@@ -160,6 +160,14 @@ nav a[aria-current] {
   color: var(--green);
   text-decoration: underline;
 }
+.sidebar-foot [data-offline-status] {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+}
+.sidebar-foot [data-offline-status][hidden] {
+  display: none;
+}
 .sidebar-commit {
   display: block;
   margin-top: 0.65rem;

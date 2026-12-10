@@ -1,6 +1,21 @@
 import { url } from "../lib/url";
 
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  navigator.serviceWorker.addEventListener("message", ({ data }) => {
+    if (data?.type !== "offline-cache") return;
+    const labels = {
+      preparing: "Saving for offline use…",
+      ready: "Ready offline",
+      incomplete: "Offline download incomplete",
+    };
+    const label = labels[data.state as keyof typeof labels];
+    if (!label) return;
+    document.querySelectorAll<HTMLElement>("[data-offline-status]").forEach((status) => {
+      status.textContent = label;
+      status.hidden = false;
+    });
+  });
+
   async function prepareOfflineCache() {
     try {
       const controller = navigator.serviceWorker.controller;

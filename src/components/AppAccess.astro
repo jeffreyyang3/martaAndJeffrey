@@ -1,7 +1,6 @@
 <div class="app-access" data-app-access hidden>
   <button type="button" data-install-button hidden>Add to Home Screen</button>
   <p id="install-steps" data-install-steps hidden></p>
-  <p data-offline-status role="status" hidden></p>
 </div>
 
 <script>
@@ -12,7 +11,6 @@
   const panel = document.querySelector<HTMLElement>("[data-app-access]")!;
   const button = panel.querySelector<HTMLButtonElement>("[data-install-button]")!;
   const steps = panel.querySelector<HTMLElement>("[data-install-steps]")!;
-  const status = panel.querySelector<HTMLElement>("[data-offline-status]")!;
   const standalone = matchMedia("(display-mode: standalone)").matches ||
     (navigator as Navigator & { standalone?: boolean }).standalone === true;
   const appleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
@@ -28,7 +26,7 @@
   function hideInstallButton() {
     button.hidden = true;
     steps.hidden = true;
-    if (status.hidden) panel.hidden = true;
+    panel.hidden = true;
   }
 
   if (!standalone) {
@@ -65,23 +63,6 @@
     });
   }
 
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.addEventListener("message", ({ data }) => {
-      if (data?.type !== "offline-cache") return;
-
-      const labels = {
-        preparing: "Saving for offline use…",
-        ready: "Ready offline",
-        incomplete: "Offline download incomplete",
-      };
-      const label = labels[data.state as keyof typeof labels];
-      if (!label) return;
-
-      status.textContent = label;
-      status.hidden = false;
-      panel.hidden = false;
-    });
-  }
 </script>
 
 <style>
