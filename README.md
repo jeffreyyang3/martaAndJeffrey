@@ -55,6 +55,8 @@ Cross-document View Transitions enhance normal navigation. A small render-blocki
 
 All production assets are same-origin. After the first page loads, a service worker caches the generated pages, scripts, styles, and images, starting with Schedule and Seating. Pages can open offline once their files have been saved. If a download fails, the worker retries missing files on a later page load or when the browser reconnects. A new deployment replaces the offline cache after tabs using the previous version close.
 
+Home and Welcome Note offer Add to Home Screen on supported devices and show when the current browser or installed app is ready offline. On iPhone, open the installed app while connected so it can populate its own cache.
+
 ## Content awaiting confirmation
 
 Replace the temporary timeline, confirm the ceremony order, and supply the final portrait and couple introduction. The sample hymn uses Charles Wesley’s public-domain text as printed in Psalter Hymnal (Gray), number 267. The Enfield arrangement is the intended musical setting. Confirm the authorized words, sequence and repetitions before the ceremony. [Hymn text](https://hymnary.org/hymn/PsH/267) · [Hymnal rights notice](https://hymnary.org/media/fetch/96003) · [Placeholder photograph](https://www.pexels.com/photo/1024993/)

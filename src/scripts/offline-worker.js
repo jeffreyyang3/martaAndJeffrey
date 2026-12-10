@@ -55,9 +55,16 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("message", (event) => {
-  if (event.data !== "warm-cache" || complete) return;
+  if (event.data !== "warm-cache") return;
+  const notify = (state) => event.source?.postMessage({ type: "offline-cache", state });
+  if (complete) {
+    notify("ready");
+    return;
+  }
+
+  notify("preparing");
   warming ??= warmCache().catch(() => {}).finally(() => { warming = undefined; });
-  event.waitUntil(warming);
+  event.waitUntil(warming.then(() => notify(complete ? "ready" : "incomplete")));
 });
 
 self.addEventListener("fetch", (event) => {

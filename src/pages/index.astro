@@ -3,6 +3,7 @@ import wedding from "../data/wedding.json";
 import Layout from "../layouts/Layout.astro";
 import GuestSearch from "../components/GuestSearch.astro";
 import Icon from "../components/Icon.astro";
+import AppAccess from "../components/AppAccess.astro";
 import { url } from "../lib/url";
 const shortcuts = [
   ["calendar", "Schedule", "The day at a glance", "schedule"],
@@ -69,6 +70,7 @@ const shortcuts = [
     <img src={url("/assets/sprig.svg")} alt="" width="40" height="40" />
     <span></span>
   </footer>
+  <AppAccess />
 </Layout>
 
 <script>
