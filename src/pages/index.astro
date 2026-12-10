@@ -48,8 +48,8 @@ const shortcuts = [
       {shortcuts.map(([icon, title, detail, href]) => (
         <a
           href={url("/" + href + "/")}
-          data-astro-prefetch={
-            href === "schedule" || href === "seating" ? "load" : undefined
+          data-prefetch-after-load={
+            href === "schedule" || href === "seating" ? "" : undefined
           }
         >
           <div class="guide-icon">
@@ -70,3 +70,27 @@ const shortcuts = [
     <span></span>
   </footer>
 </Layout>
+
+<script>
+  import { prefetch } from "astro:prefetch";
+
+  function queuePrefetch() {
+    const prefetchShortcuts = () => {
+      document
+        .querySelectorAll<HTMLAnchorElement>("a[data-prefetch-after-load]")
+        .forEach((link) => prefetch(link.href));
+    };
+
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(prefetchShortcuts, { timeout: 1000 });
+    } else {
+      setTimeout(prefetchShortcuts, 0);
+    }
+  }
+
+  if (document.readyState === "complete") {
+    queuePrefetch();
+  } else {
+    window.addEventListener("load", queuePrefetch, { once: true });
+  }
+</script>

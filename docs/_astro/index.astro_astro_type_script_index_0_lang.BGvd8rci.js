@@ -1,0 +1,1 @@
+import{n as e}from"./prefetch.yftbsxWk.js";function t(){let t=()=>{document.querySelectorAll(`a[data-prefetch-after-load]`).forEach(t=>e(t.href))};typeof window.requestIdleCallback==`function`?window.requestIdleCallback(t,{timeout:1e3}):setTimeout(t,0)}document.readyState===`complete`?t():window.addEventListener(`load`,t,{once:!0});
