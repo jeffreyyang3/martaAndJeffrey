@@ -402,17 +402,19 @@ main {
 ::view-transition-group(header-title) {
   animation: none;
 }
-::view-transition-old(content),
-::view-transition-old(header-title) {
+::view-transition-old(content) {
   animation: page-out var(--page-transition-duration) ease-in-out both;
 }
-::view-transition-new(content),
-::view-transition-new(header-title) {
+::view-transition-new(content) {
   animation: page-in var(--page-transition-duration) ease-in-out both;
 }
-::view-transition-old(header-title),
+::view-transition-old(header-title) {
+  width: auto;
+  animation: title-out var(--page-transition-duration) ease-in-out both;
+}
 ::view-transition-new(header-title) {
   width: auto;
+  animation: title-in var(--page-transition-duration) ease-in-out both;
 }
 html:active-view-transition-type(seating-push)::view-transition-new(content) {
   --content-offset: 44px;
@@ -436,6 +438,16 @@ html:active-view-transition-type(seating-pop)::view-transition-old(content) {
   to {
     opacity: 0;
     transform: translateX(var(--content-offset, 0px));
+  }
+}
+@keyframes title-out {
+  50%, 100% {
+    opacity: 0;
+  }
+}
+@keyframes title-in {
+  0%, 50% {
+    opacity: 0;
   }
 }
 @media (max-width: 900px) {
