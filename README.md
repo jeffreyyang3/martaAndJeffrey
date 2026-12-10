@@ -55,7 +55,7 @@ Cross-document View Transitions enhance normal navigation. A small render-blocki
 
 All production assets are same-origin. After the first page loads, a service worker caches the generated pages, scripts, styles, and images, starting with Schedule and Seating. Pages can open offline once their files have been saved. If a download fails, the worker retries missing files on a later page load or when the browser reconnects. A new deployment replaces the offline cache after tabs using the previous version close.
 
-Home and Welcome Note offer Add to Home Screen on supported devices and show when the current browser or installed app is ready offline. On iPhone, open the installed app while connected so it can populate its own cache.
+The sidebar shows when the current browser is ready offline.
 
 ## Content awaiting confirmation
 

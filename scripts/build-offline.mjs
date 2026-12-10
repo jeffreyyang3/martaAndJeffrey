@@ -29,7 +29,6 @@ export default function offlineCache() {
           .filter((path) =>
             path.endsWith("/index.html") ||
             path === "index.html" ||
-            path === "manifest.webmanifest" ||
             path.startsWith("_astro/") ||
             path.startsWith("assets/"));
         const files = await Promise.all(

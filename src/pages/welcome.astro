@@ -1,6 +1,5 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import AppAccess from "../components/AppAccess.astro";
 import { guests } from "../lib/guests";
 import { url } from "../lib/url";
 import "../styles/guest-pages.css";
@@ -24,7 +23,6 @@ import "../styles/guest-pages.css";
       View the day’s schedule <span aria-hidden="true">→</span>
     </a>
   </article>
-  <AppAccess />
 </Layout>
 <script>
   import { selectedGuest } from "../scripts/guest-session";
