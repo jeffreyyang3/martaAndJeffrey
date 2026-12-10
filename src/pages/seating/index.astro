@@ -18,8 +18,8 @@ import "../../styles/guest-pages.css";
       <div data-unselected-only>
         <h2>Your seat at the table</h2>
         <p>Choose your name to see where you’re sitting.</p>
-        <a class="guest-link" href={url("/?change=1")}>
-          Find my name <span aria-hidden="true">→</span>
+        <a class="guest-link text-arrow-link" href={url("/?change=1")}>
+          <span>Find my name&nbsp;<span aria-hidden="true">→</span></span>
         </a>
       </div>
       <div data-selected-only hidden>
@@ -27,8 +27,12 @@ import "../../styles/guest-pages.css";
         <h2>
           Table <span data-table></span>
         </h2>
-        <a class="guest-link" data-my-table href={url("/seating/tables/")}>
-          See my table guests <span aria-hidden="true">→</span>
+        <a
+          class="guest-link text-arrow-link"
+          data-my-table
+          href={url("/seating/tables/")}
+        >
+          <span>See my table guests&nbsp;<span aria-hidden="true">→</span></span>
         </a>
       </div>
     </section>
@@ -37,8 +41,8 @@ import "../../styles/guest-pages.css";
       <p>Search the guest list to find someone’s table.</p>
       <GuestSearch mode="friend" />
     </section>
-    <a class="directory-link" href={url("/seating/tables/")}>
-      Browse all tables <span aria-hidden="true">→</span>
+    <a class="directory-link text-arrow-link" href={url("/seating/tables/")}>
+      <span>Browse all tables&nbsp;<span aria-hidden="true">→</span></span>
     </a>
   </section>
 </Layout>

@@ -18,8 +18,8 @@ import events from "../data/schedule.json";
           <div class="event">
             <h2>{event.title}</h2>
             {event.link && (
-              <a href={url(event.link)}>
-                {event.linkText} <span aria-hidden="true">→</span>
+              <a class="text-arrow-link" href={url(event.link)}>
+                <span>{event.linkText}&nbsp;<span aria-hidden="true">→</span></span>
               </a>
             )}
           </div>
@@ -74,6 +74,5 @@ import events from "../data/schedule.json";
     min-height: 44px;
     display: inline-flex;
     align-items: center;
-    gap: 0.4em;
   }
 </style>
