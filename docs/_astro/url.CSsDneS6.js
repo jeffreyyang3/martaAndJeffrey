@@ -1,0 +1,1 @@
+var e=e=>`/martaAndJeffrey/`.replace(/\/$/,``)+`/`+e.replace(/^\//,``);export{e as t};

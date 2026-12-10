@@ -1,0 +1,1 @@
+import"./seating-back.p5IPlYQf.js";
