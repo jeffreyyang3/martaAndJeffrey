@@ -1,0 +1,1 @@
+import"./seating-back.CMho7A9w.js";

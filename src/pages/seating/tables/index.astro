@@ -7,13 +7,15 @@ import "../../../styles/guest-pages.css";
 
 <Layout title="Table Directory">
   <section class="guest-page">
-    <a class="back-link" href={url("/seating/")}>
+    <a class="back-link" href={url("/seating/")} data-seating-back>
       ← Seating chart
     </a>
     <h1>Table directory</h1>
     {tables.map((table) => (
       <section class="directory-table">
-        <h2>Table {table.number}</h2>
+        <h2>
+          <a href={url("/seating/tables/" + table.number + "/")}>Table {table.number}</a>
+        </h2>
         <ul>
           {table.guests.map((guest) => (
             <li>{guest.name}</li>
@@ -23,6 +25,9 @@ import "../../../styles/guest-pages.css";
     ))}
   </section>
 </Layout>
+<script>
+  import "../../../scripts/seating-back";
+</script>
 <style>
   .directory-table {
     border-top: 1px solid var(--line);

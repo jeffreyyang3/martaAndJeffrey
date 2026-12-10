@@ -403,11 +403,17 @@ main {
 ::view-transition-new(header-title) {
   animation: page-in var(--page-transition-duration) ease-out both;
 }
-html:active-view-transition-type(forward)::view-transition-new(content) {
-  --content-offset: 8px;
+html:active-view-transition-type(seating-push)::view-transition-new(content) {
+  --content-offset: 44px;
 }
-html:active-view-transition-type(back)::view-transition-new(content) {
-  --content-offset: -8px;
+html:active-view-transition-type(seating-push)::view-transition-old(content) {
+  --content-offset: -16px;
+}
+html:active-view-transition-type(seating-pop)::view-transition-new(content) {
+  --content-offset: -16px;
+}
+html:active-view-transition-type(seating-pop)::view-transition-old(content) {
+  --content-offset: 44px;
 }
 /* Fade through the background to keep outgoing and incoming text readable. */
 @keyframes page-in {
@@ -419,6 +425,7 @@ html:active-view-transition-type(back)::view-transition-new(content) {
 @keyframes page-out {
   40%, 100% {
     opacity: 0;
+    transform: translateX(var(--content-offset, 0px));
   }
 }
 @media (max-width: 900px) {

@@ -56,6 +56,7 @@ const list = guests.map(({ key, name, search, table }) =>
   import { matchesName, normalizeName } from "../lib/normalize";
   import { selectedGuest, saveKey } from "../scripts/guest-session";
   type Entry = { key: string; name: string; search: string; table: number };
+  type SeatingSearch = { query: string; resultsScroll: number };
   document
     .querySelectorAll<HTMLElement>("[data-search-mode]")
     .forEach((root) => {
@@ -109,7 +110,21 @@ const list = guests.map(({ key, name, search, table }) =>
         results.hidden = !matches.length;
       }
       input.addEventListener("input", render);
+      const saved = identity
+        ? undefined
+        : (history.state?.seatingSearch as SeatingSearch | undefined);
+      if (saved) input.value = saved.query;
       render();
+      if (saved) results.scrollTop = saved.resultsScroll;
+      if (!identity) {
+        window.addEventListener("pagehide", () => {
+          const seatingSearch: SeatingSearch = {
+            query: input.value,
+            resultsScroll: results.scrollTop,
+          };
+          history.replaceState({ ...history.state, seatingSearch }, "");
+        });
+      }
     });
 </script>
 <style>

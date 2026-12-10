@@ -14,7 +14,7 @@ const { table } = Astro.props;
 
 <Layout title={"Table " + table.number}>
   <section class="guest-page">
-    <a class="back-link" href={url("/seating/tables/")}>
+    <a class="back-link" href={url("/seating/tables/")} data-seating-back>
       ← All tables
     </a>
     <h1>Table {table.number}</h1>
@@ -33,6 +33,7 @@ const { table } = Astro.props;
   </section>
 </Layout>
 <script>
+  import "../../../scripts/seating-back";
   import { selectedGuest } from "../../../scripts/guest-session";
   function update() {
     const guest = selectedGuest();
