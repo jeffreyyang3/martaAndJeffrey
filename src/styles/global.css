@@ -169,6 +169,9 @@ header {
   gap: 10px;
   font: 21px var(--serif);
 }
+.header-title {
+  view-transition-name: header-title;
+}
 .header-date {
   display: flex;
   align-items: center;
@@ -195,9 +198,9 @@ main {
 #open-menu {
   display: none;
 }
-:root,
-#drawer::backdrop {
-  --navigation-duration: 550ms;
+:root {
+  --page-transition-duration: 200ms;
+  --drawer-transition-duration: 150ms;
 }
 #drawer {
   position: fixed;
@@ -213,8 +216,8 @@ main {
   opacity: 0;
   transform: translateX(-18px);
   transition:
-    opacity var(--navigation-duration) ease-in-out,
-    transform var(--navigation-duration) ease-in-out;
+    opacity var(--drawer-transition-duration) ease-out,
+    transform var(--drawer-transition-duration) ease-out;
 }
 #drawer.is-visible {
   opacity: 1;
@@ -230,7 +233,7 @@ main {
 #drawer::backdrop {
   background: transparent;
   backdrop-filter: blur(0);
-  transition: backdrop-filter var(--navigation-duration) ease-in-out;
+  transition: backdrop-filter var(--drawer-transition-duration) ease-out;
 }
 #drawer.is-visible::backdrop {
   backdrop-filter: blur(6px);
@@ -384,29 +387,33 @@ main {
 ::view-transition-old(root) {
   display: none;
 }
-::view-transition-group(content) {
+::view-transition-group(content),
+::view-transition-group(header-title) {
   animation: none;
 }
-::view-transition-old(content) {
-  animation: content-out var(--navigation-duration) ease-in-out both;
+::view-transition-old(content),
+::view-transition-old(header-title) {
+  animation: page-out var(--page-transition-duration) ease-out both;
 }
-::view-transition-new(content) {
-  animation: content-in var(--navigation-duration) ease-in-out both;
+::view-transition-new(content),
+::view-transition-new(header-title) {
+  animation: page-in var(--page-transition-duration) ease-out both;
 }
 html:active-view-transition-type(forward)::view-transition-new(content) {
-  --content-offset: 14px;
+  --content-offset: 8px;
 }
 html:active-view-transition-type(back)::view-transition-new(content) {
-  --content-offset: -14px;
+  --content-offset: -8px;
 }
-@keyframes content-in {
-  from {
+/* Fade through the background to keep outgoing and incoming text readable. */
+@keyframes page-in {
+  0%, 40% {
     opacity: 0;
     transform: translateX(var(--content-offset, 0px));
   }
 }
-@keyframes content-out {
-  to {
+@keyframes page-out {
+  40%, 100% {
     opacity: 0;
   }
 }
