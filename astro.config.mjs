@@ -13,6 +13,7 @@ export default defineConfig({
   base: process.env.BASE_PATH || "/",
   trailingSlash: "always",
   devToolbar: { enabled: false },
+  prefetch: true,
   vite: {
     define: { "import.meta.env.COMMIT_TIME": JSON.stringify(commitTime ?? "") },
   },

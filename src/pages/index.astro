@@ -46,7 +46,12 @@ const shortcuts = [
         <span>YOUR DAY GUIDE</span>
       </div>
       {shortcuts.map(([icon, title, detail, href]) => (
-        <a href={url("/" + href + "/")}>
+        <a
+          href={url("/" + href + "/")}
+          data-astro-prefetch={
+            href === "schedule" || href === "seating" ? "load" : undefined
+          }
+        >
           <div class="guide-icon">
             <Icon name={icon} />
           </div>

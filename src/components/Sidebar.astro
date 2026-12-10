@@ -13,6 +13,7 @@ const links = [
 ];
 const path = Astro.url.pathname;
 const { drawer = false } = Astro.props;
+const prefetch = drawer ? "tap" : undefined;
 ---
 
 <div class="identity" tabindex={drawer ? -1 : undefined} autofocus={drawer}>
@@ -38,6 +39,7 @@ const { drawer = false } = Astro.props;
           : undefined
       }
       href={url(href === "/" && path !== url("/") ? "/welcome/" : href)}
+      data-astro-prefetch={prefetch}
     >
       <Icon name={icon} />
       {label}
@@ -48,8 +50,10 @@ const { drawer = false } = Astro.props;
   <Icon name="user" />
   <div>
     <strong data-guest-name>Wedding Guest</strong>
-    <a href={url("/?change=1")}>Choose your name</a>
-    <a data-selected-only hidden href={url("/welcome/")}>
+    <a href={url("/?change=1")} data-astro-prefetch={prefetch}>
+      Choose your name
+    </a>
+    <a data-selected-only hidden href={url("/welcome/")} data-astro-prefetch={prefetch}>
       A note for you
     </a>
     {import.meta.env.DEV && (
