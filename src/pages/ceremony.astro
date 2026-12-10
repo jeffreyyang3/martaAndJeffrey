@@ -1,7 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import ceremony from "../data/ceremony.json";
-const { hymn } = ceremony;
+const { hymn, scripture } = ceremony;
 ---
 
 <Layout title="Ceremony Program">
@@ -39,12 +39,19 @@ const { hymn } = ceremony;
     </section>
     <section id="scripture" aria-labelledby="scripture-title">
       <p class="eyebrow">Scripture reading</p>
-      <h2 id="scripture-title">Ephesians 5:22–33</h2>
-      <p>
-        <a href="https://www.esv.org/verses/Ephesians+5:22%E2%80%9333/">
-          Read the full passage in the ESV
-        </a>
-      </p>
+      <h2 id="scripture-title">{scripture.reference} ({scripture.translation})</h2>
+      {scripture.paragraphs.map((verses, index) => {
+        const firstVerse = scripture.firstVerse + scripture.paragraphs
+          .slice(0, index).reduce((count, paragraph) => count + paragraph.length, 0);
+        return (
+          <p>
+            {verses.map((verse, offset) => (
+              <span><sup>{firstVerse + offset}</sup> {verse}{" "}</span>
+            ))}
+          </p>
+        );
+      })}
+      <p><small>{scripture.copyright}</small></p>
     </section>
   </article>
 </Layout>
