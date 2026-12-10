@@ -87,7 +87,7 @@
 }
 .guest-page .note-text {
   white-space: pre-line;
-  text-align: left;
+  text-align: center;
   font:
     1.3rem/1.65 Georgia,
     serif;
