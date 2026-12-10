@@ -403,6 +403,10 @@ main {
 ::view-transition-new(header-title) {
   animation: page-in var(--page-transition-duration) ease-in-out both;
 }
+::view-transition-old(header-title),
+::view-transition-new(header-title) {
+  width: auto;
+}
 html:active-view-transition-type(seating-push)::view-transition-new(content) {
   --content-offset: 44px;
 }
