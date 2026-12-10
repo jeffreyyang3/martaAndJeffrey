@@ -1,6 +1,6 @@
 # Jeffrey & Marta’s wedding day companion
 
-A mobile-first digital program for March 6, 2026. Guests can choose their name, read their note, follow the ceremony and find their reception table. The production build contains 22 directly addressable HTML pages, including all 15 table pages.
+A mobile-first digital program for March 6, 2027. Guests can choose their name, read their note, follow the ceremony and find their reception table. The production build contains 22 directly addressable HTML pages, including all 15 table pages.
 
 ## Local development
 
