@@ -37,10 +37,8 @@ drawer.addEventListener("click", (event) => {
     !link.hasAttribute("download") &&
     link.origin === location.origin
   ) {
-    event.preventDefault();
-    if (drawer.classList.contains("is-visible")) {
-      void closeDrawer().then(() => location.assign(link.href));
-    }
+    drawer.classList.remove("is-visible");
+    drawer.close();
     return;
   }
 
