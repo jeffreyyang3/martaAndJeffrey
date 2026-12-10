@@ -199,8 +199,8 @@ main {
   display: none;
 }
 :root {
-  --page-transition-duration: 200ms;
-  --drawer-transition-duration: 150ms;
+  --page-transition-duration: 100ms;
+  --drawer-transition-duration: 75ms;
 }
 #drawer {
   position: fixed;
@@ -218,6 +218,10 @@ main {
   transition:
     opacity var(--drawer-transition-duration) ease-out,
     transform var(--drawer-transition-duration) ease-out;
+}
+#drawer.is-visible,
+#drawer.is-visible::backdrop {
+  --drawer-transition-duration: 150ms;
 }
 #drawer.is-visible {
   opacity: 1;
