@@ -29,6 +29,7 @@ const { title } = Astro.props;
     <title>{title} · Jeffrey &amp; Marta</title>
   </head>
   <body>
+    <GuestSession />
     <a class="skip" href="#main">
       Skip to content
     </a>
@@ -83,7 +84,6 @@ const { title } = Astro.props;
     <main id="main">
       <slot />
     </main>
-    <GuestSession />
     <script>
       import "../scripts/navigation";
       import "../scripts/offline";

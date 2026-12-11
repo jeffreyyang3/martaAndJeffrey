@@ -10,6 +10,11 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
     };
     const label = labels[data.state as keyof typeof labels];
     if (!label) return;
+    try {
+      sessionStorage.setItem("jeffrey-marta:wedding:offline-status", label);
+    } catch {
+      // Status still works when storage is unavailable.
+    }
     document.querySelectorAll<HTMLElement>("[data-offline-status]").forEach((status) => {
       status.textContent = label;
       status.hidden = false;

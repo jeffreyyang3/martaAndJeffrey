@@ -162,6 +162,7 @@ nav a[aria-current] {
 }
 .sidebar-foot [data-offline-status] {
   display: block;
+  min-height: 2lh;
   color: var(--muted);
   font-size: 11px;
 }

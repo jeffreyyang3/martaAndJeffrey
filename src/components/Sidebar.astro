@@ -25,6 +25,7 @@ const prefetch = drawer ? "tap" : undefined;
     <small>{wedding.dateLabel.toUpperCase()}</small>
   </div>
 </div>
+
 <div class="navigation-label">WEDDING DAY</div>
 <nav>
   {links.map(([href, label, icon]) => (
@@ -68,3 +69,27 @@ const prefetch = drawer ? "tap" : undefined;
     )}
   </div>
 </div>
+<script is:inline>
+  {
+    const foot = document.currentScript.previousElementSibling;
+    try {
+      const key = localStorage.getItem("jeffrey-marta:wedding:guest:v1");
+      const records = JSON.parse(document.querySelector("[data-identity-list]").dataset.identityList);
+      const guest = records.find(([id]) => id === key);
+      if (guest) {
+        const name = foot.querySelector("[data-guest-name]");
+        name.dataset.fallback = name.textContent;
+        name.textContent = guest[1];
+        foot.querySelector("[data-selected-only]").hidden = false;
+      }
+      const status = sessionStorage.getItem("jeffrey-marta:wedding:offline-status");
+      if (status) {
+        const element = foot.querySelector("[data-offline-status]");
+        element.textContent = status;
+        element.hidden = false;
+      }
+    } catch {
+      // Storage may be unavailable; the default sidebar remains usable.
+    }
+  }
+</script>
