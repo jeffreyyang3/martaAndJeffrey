@@ -8,25 +8,20 @@ import "../../styles/guest-pages.css";
 
 <Layout title="Seating Chart">
   <section class="guest-page">
-    <p class="guest-kicker">The reception</p>
-    <h1>Seating chart</h1>
     <section
-      class="assignment"
       data-assignments={JSON.stringify(guests.map((g) => [g.key, g.table]))}
       data-tables={url("/seating/tables/")}
     >
-      <div data-unselected-only>
-        <h2>Your seat at the table</h2>
-        <p>Choose your name to see where you’re sitting.</p>
+      <h1 data-unselected-only>
         <a class="guest-link text-arrow-link" href={url("/?change=1")}>
-          <span>Find my name&nbsp;<span aria-hidden="true">→</span></span>
+          <span>Find My Seat&nbsp;<span aria-hidden="true">→</span></span>
         </a>
-      </div>
-      <div data-selected-only hidden>
+      </h1>
+      <div class="assignment" data-selected-only hidden>
         <p class="guest-kicker" data-guest-name></p>
-        <h2>
+        <h1>
           Table <span data-table></span>
-        </h2>
+        </h1>
         <a
           class="guest-link text-arrow-link"
           data-my-table
@@ -37,11 +32,11 @@ import "../../styles/guest-pages.css";
       </div>
     </section>
     <section>
-      <h2>Find a friend</h2>
-      <GuestSearch mode="friend" />
+      <h2>Find a Friend</h2>
+      <GuestSearch mode="friend" label="Search by name…" />
     </section>
     <a class="directory-link text-arrow-link" href={url("/seating/tables/")}>
-      <span>Browse all tables&nbsp;<span aria-hidden="true">→</span></span>
+      <span>View Full Seating Chart&nbsp;<span aria-hidden="true">→</span></span>
     </a>
   </section>
 </Layout>
@@ -62,3 +57,8 @@ import "../../styles/guest-pages.css";
   update();
   window.addEventListener("pageshow", update);
 </script>
+<style>
+  .guest-page h1 {
+    font-size: clamp(1.8rem, 9vw, 2.5rem);
+  }
+</style>
