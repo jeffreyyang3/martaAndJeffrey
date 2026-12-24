@@ -1,4 +1,5 @@
 ---
+import { unsetName } from "../scripts/guest-session";
 import wedding from "../data/wedding.json";
 import Icon from "./Icon.astro";
 import { lastCommit } from "../lib/commit-time";
@@ -50,11 +51,11 @@ const prefetch = drawer ? "tap" : undefined;
 <div class="sidebar-foot">
   <Icon name="user" />
   <div>
-    <strong data-guest-name>Wedding Guest</strong>
+    <strong data-guest-name>{unsetName}</strong>
     <a href={url("/?change=1")} data-astro-prefetch={prefetch}>
-      Choose your name
+      Change name
     </a>
-    <a data-selected-only hidden href={url("/welcome/")} data-astro-prefetch={prefetch}>
+    <a href={url("/welcome/")} data-astro-prefetch={prefetch}>
       A note for you
     </a>
     <button type="button" data-clear-storage={url("/?change=1")}>
@@ -72,16 +73,8 @@ const prefetch = drawer ? "tap" : undefined;
 <script is:inline>
   {
     const foot = document.currentScript.previousElementSibling;
+    foot.querySelector("[data-guest-name]").textContent = document.documentElement.dataset.selectedName;
     try {
-      const key = localStorage.getItem("jeffrey-marta:wedding:guest:v1");
-      const records = JSON.parse(document.querySelector("[data-identity-list]").dataset.identityList);
-      const guest = records.find(([id]) => id === key);
-      if (guest) {
-        const name = foot.querySelector("[data-guest-name]");
-        name.dataset.fallback = name.textContent;
-        name.textContent = guest[1];
-        foot.querySelector("[data-selected-only]").hidden = false;
-      }
       const status = sessionStorage.getItem("jeffrey-marta:wedding:offline-status");
       if (status) {
         const element = foot.querySelector("[data-offline-status]");

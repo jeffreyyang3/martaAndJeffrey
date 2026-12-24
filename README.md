@@ -1,6 +1,6 @@
 # Jeffrey & Marta’s wedding day companion
 
-A mobile-first digital program for March 6, 2027. Guests can choose their name, read their note, follow the ceremony and find their reception table. The production build contains 22 directly addressable HTML pages, including all 15 table pages.
+A mobile-first digital program for March 6, 2027. Guests can choose their name, read their note, follow the ceremony and find their reception table. The production build contains 23 directly addressable HTML pages, including all 15 table pages.
 
 ## Local development
 
@@ -40,9 +40,9 @@ git push origin main
 | `src/data/ceremony.json` | Illustrative service order, hymn text, refrain and editable singing sequence. |
 | `src/data/couple.json`, `src/assets/couple.jpg` | Replaceable introduction, thank-you, photograph and alternative text. Astro generates responsive WebP files. |
 
-The shared layout uses ordinary links, a persistent desktop sidebar and a native modal dialog on mobile. A native disclosure provides mobile navigation with JavaScript disabled. The schedule, hymn, directory and table lists render at build time.
+The shared layout uses ordinary links, a persistent desktop sidebar and a native modal dialog on mobile. The schedule, hymn, directory and table lists render at build time.
 
-The session stores only the original guest key under `jeffrey-marta:wedding:guest:v1`. Each page validates it against a compact identity list. The welcome page alone receives the note text. Friend search links directly to tables. When storage is unavailable, a URL fragment carries the chosen key to the immediate welcome note. Explicit deep links stay accessible, and `/?change=1` opens name selection.
+The session stores only the original guest key under `jeffrey-marta:wedding:guest:v1`. Each page validates it against a compact identity list. The welcome page alone receives the note text. Friend search links directly to tables. Name selection requires JavaScript and local storage. Guests opening a deep link first choose a name and then return to the requested page. A selection from the homepage opens the personal note. Returning guests open the schedule from the homepage. Use `/?change=1` to switch guests. This client-side check guides navigation and does not restrict access to the static files.
 
 Cross-document View Transitions enhance normal navigation. A small render-blocking head module registers the lifecycle handlers before the first reveal. It is bundled as a standalone Vite entry and executes on the main thread. Seating routes slide according to their place in the flow, and returning to the seating chart restores the friend search. Browsers without these enhancements follow the same links. Reduced-motion preferences skip page transitions and shorten drawer animations.
 

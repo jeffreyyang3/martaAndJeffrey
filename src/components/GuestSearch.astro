@@ -20,7 +20,6 @@ const list = guests.map(({ key, name, search, table }) =>
   data-list={JSON.stringify(list)}
   data-welcome={url("/welcome/")}
   data-tables={url("/seating/tables/")}
-  data-schedule={url("/schedule/")}
 >
   <label class="search-field">
     <svg
@@ -54,24 +53,18 @@ const list = guests.map(({ key, name, search, table }) =>
 </noscript>
 <script>
   import { matchesName, normalizeName } from "../lib/normalize";
-  import { selectedGuest, saveKey } from "../scripts/guest-session";
+  import { saveKey } from "../scripts/guest-session";
   type Entry = { key: string; name: string; search: string; table: number };
   type SeatingSearch = { query: string; resultsScroll: number };
   document
     .querySelectorAll<HTMLElement>("[data-search-mode]")
     .forEach((root) => {
       const identity = root.dataset.searchMode === "identity";
-      const navigation = performance.getEntriesByType("navigation")[0] as
-        PerformanceNavigationTiming | undefined;
-      if (
-        identity &&
-        navigation?.type !== "back_forward" &&
-        selectedGuest() &&
-        !new URLSearchParams(location.search).has("change")
-      ) {
-        location.replace(root.dataset.schedule!);
-        return;
-      }
+      const next = new URLSearchParams(location.search).get("next");
+      const target = next?.startsWith("/") && URL.canParse(next, location.origin)
+        ? new URL(next, location.origin) : null;
+      const destination = target?.origin === location.origin
+        ? target.href : root.dataset.welcome!;
       const guests: Entry[] = JSON.parse(root.dataset.list!);
       const input = root.querySelector("input")!;
       const results = root.querySelector("ul")!;
@@ -92,10 +85,13 @@ const list = guests.map(({ key, name, search, table }) =>
           const link = document.createElement("a");
           link.textContent = guest.name;
           if (identity) {
-            link.href =
-              root.dataset.welcome! + "#guest=" + encodeURIComponent(guest.key);
-            link.addEventListener("click", () => {
-              if (saveKey(guest.key)) link.href = root.dataset.welcome!;
+            link.href = destination;
+            link.addEventListener("click", (event) => {
+              if (!saveKey(guest.key)) {
+                event.preventDefault();
+                status.classList.remove("sr-feedback");
+                status.textContent = "Please allow site storage in your browser to continue.";
+              }
             });
           } else {
             link.href = root.dataset.tables! + guest.table + "/";

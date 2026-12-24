@@ -1,0 +1,1 @@
+import"./seating-back.uCQDEdIy.js";var{guestKey:e}=document.documentElement.dataset,t=Array.from(document.querySelectorAll(`[data-table-guest]`)).find(t=>t.dataset.tableGuest===e);t&&(t.classList.add(`own-seat`),t.querySelector(`small`).hidden=!1);

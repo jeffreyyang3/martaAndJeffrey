@@ -4,11 +4,6 @@ import Layout from "../layouts/Layout.astro";
 import GuestSearch from "../components/GuestSearch.astro";
 import Icon from "../components/Icon.astro";
 import { url } from "../lib/url";
-const shortcuts = [
-  ["calendar", "Schedule", "schedule"],
-  ["book", "Ceremony Program", "ceremony"],
-  ["seat", "Seating Chart", "seating"],
-];
 ---
 
 <Layout title="Welcome">
@@ -25,69 +20,18 @@ const shortcuts = [
     </h1>
     <div class="wedding-date">{wedding.dateLabel.toUpperCase()}</div>
   </section>
-  <div class="welcome-grid">
-    <section class="find-panel">
-      <div class="round-icon">
-        <Icon name="user" size={22} />
-      </div>
-      <h2>Welcome, dear guest</h2>
-      <p>
-        We’re so glad you’re here. Find your name below to see your seating
-        assignment.
-      </p>
-      <GuestSearch />
-      <a class="skip-name" href={url("/schedule/")}>
-        Continue without selecting a name <Icon name="arrow" size={16} />
-      </a>
-    </section>
-    <section class="day-guide">
-      <div class="guide-heading">
-        <Icon name="leaf" size={17} />
-        <span>YOUR DAY GUIDE</span>
-      </div>
-      {shortcuts.map(([icon, title, href]) => (
-        <a
-          href={url("/" + href + "/")}
-          data-prefetch-after-load={
-            href === "schedule" || href === "seating" ? "" : undefined
-          }
-        >
-          <div class="guide-icon">
-            <Icon name={icon} />
-          </div>
-          <strong>{title}</strong>
-          <Icon name="chevron" size={15} />
-        </a>
-      ))}
-    </section>
-  </div>
+  <section class="find-panel">
+    <div class="round-icon">
+      <Icon name="user" size={22} />
+    </div>
+    <h2>Welcome, dear guest</h2>
+    <p>We’re so glad you’re here. Choose your name to continue.</p>
+    <GuestSearch />
+    <noscript><p>Please enable JavaScript to choose your name.</p></noscript>
+  </section>
   <footer class="signature">
     <span></span>
     <img src={url("/assets/sprig.svg")} alt="" width="40" height="40" />
     <span></span>
   </footer>
 </Layout>
-
-<script>
-  import { prefetch } from "astro:prefetch";
-
-  function queuePrefetch() {
-    const prefetchShortcuts = () => {
-      document
-        .querySelectorAll<HTMLAnchorElement>("a[data-prefetch-after-load]")
-        .forEach((link) => prefetch(link.href));
-    };
-
-    if (typeof window.requestIdleCallback === "function") {
-      window.requestIdleCallback(prefetchShortcuts, { timeout: 1000 });
-    } else {
-      setTimeout(prefetchShortcuts, 0);
-    }
-  }
-
-  if (document.readyState === "complete") {
-    queuePrefetch();
-  } else {
-    window.addEventListener("load", queuePrefetch, { once: true });
-  }
-</script>

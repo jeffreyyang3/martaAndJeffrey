@@ -8,11 +8,11 @@ import "../styles/guest-pages.css";
 <Layout title="Welcome!">
   <article
     class="guest-page welcome-letter"
-    data-notes={JSON.stringify(guests.map((g) => [g.key, g.name, g.note]))}
+    data-notes={JSON.stringify(guests.map((g) => [g.key, g.note]))}
   >
     <p class="guest-kicker">A note from the couple</p>
     <h1>
-      Welcome<span data-welcome-name></span>
+      Welcome, <span data-guest-name>Name Unset</span>
     </h1>
     <div class="letter-rule"></div>
     <p data-note class="note-text">
@@ -24,21 +24,10 @@ import "../styles/guest-pages.css";
   </article>
 </Layout>
 <script>
-  import { selectedGuest } from "../scripts/guest-session";
-  const temporaryKey = new URLSearchParams(location.hash.slice(1)).get("guest");
-  const notes: [string, string, string][] = JSON.parse(
+  const { guestKey } = document.documentElement.dataset;
+  const notes: [string, string][] = JSON.parse(
     document.querySelector<HTMLElement>("[data-notes]")!.dataset.notes!,
   );
-  const name = document.querySelector("[data-welcome-name]")!;
-  const note = document.querySelector("[data-note]")!;
-  const generic = note.textContent;
-  function update() {
-    const guest = notes.find(
-      ([key]) => key === (temporaryKey ?? selectedGuest()?.key),
-    );
-    name.textContent = guest ? ", " + guest[1] : "";
-    note.textContent = guest ? guest[2] : generic;
-  }
-  update();
-  window.addEventListener("pageshow", update);
+  const note = notes.find(([key]) => key === guestKey);
+  if (note) document.querySelector("[data-note]")!.textContent = note[1];
 </script>

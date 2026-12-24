@@ -1,6 +1,5 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import { guests } from "../../lib/guests";
 import { url } from "../../lib/url";
 import GuestSearch from "../../components/GuestSearch.astro";
 import "../../styles/guest-pages.css";
@@ -8,28 +7,12 @@ import "../../styles/guest-pages.css";
 
 <Layout title="Seating Chart">
   <section class="guest-page">
-    <section
-      data-assignments={JSON.stringify(guests.map((g) => [g.key, g.table]))}
-      data-tables={url("/seating/tables/")}
-    >
-      <h1 data-unselected-only>
-        <a class="guest-link text-arrow-link" href={url("/?change=1")}>
-          <span>Find My Seat&nbsp;<span aria-hidden="true">→</span></span>
-        </a>
-      </h1>
-      <div class="assignment" data-selected-only hidden>
-        <p class="guest-kicker" data-guest-name></p>
-        <h1>
-          Table <span data-table></span>
-        </h1>
-        <a
-          class="guest-link text-arrow-link"
-          data-my-table
-          href={url("/seating/tables/")}
-        >
-          <span>See my table guests&nbsp;<span aria-hidden="true">→</span></span>
-        </a>
-      </div>
+    <section class="assignment">
+      <p class="guest-kicker" data-guest-name>Name Unset</p>
+      <h1>Table <span data-table></span></h1>
+      <a class="guest-link text-arrow-link" data-my-table href={url("/seating/tables/")}>
+        <span>See my table guests&nbsp;<span aria-hidden="true">→</span></span>
+      </a>
     </section>
     <section>
       <h2>Find a Friend</h2>
@@ -41,24 +24,9 @@ import "../../styles/guest-pages.css";
   </section>
 </Layout>
 <script>
-  import { selectedGuest } from "../../scripts/guest-session";
-  function update() {
-    const root = document.querySelector<HTMLElement>("[data-assignments]")!;
-    const assignments: [string, number][] = JSON.parse(
-      root.dataset.assignments!,
-    );
-    const entry = assignments.find(([key]) => key === selectedGuest()?.key);
-    if (entry) {
-      root.querySelector("[data-table]")!.textContent = String(entry[1]);
-      root.querySelector<HTMLAnchorElement>("[data-my-table]")!.href =
-        root.dataset.tables! + entry[1] + "/";
-    }
+  const { guestTable } = document.documentElement.dataset;
+  if (guestTable) {
+    document.querySelector("[data-table]")!.textContent = guestTable;
+    document.querySelector<HTMLAnchorElement>("[data-my-table]")!.href += guestTable + "/";
   }
-  update();
-  window.addEventListener("pageshow", update);
 </script>
-<style>
-  .guest-page h1 {
-    font-size: clamp(1.8rem, 9vw, 2.5rem);
-  }
-</style>

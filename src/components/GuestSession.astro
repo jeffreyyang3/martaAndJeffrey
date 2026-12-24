@@ -1,42 +1,60 @@
 ---
 import { guests } from "../lib/guests";
+import { url } from "../lib/url";
+import { storageKey, unsetName } from "../scripts/guest-session";
+const identities = guests.map(({ key, name, table }) => [key, name, table]);
+const home = url("/");
+const schedule = url("/schedule/");
+const picker = Astro.url.pathname === home;
 ---
 
-<span
-  hidden
-  data-identity-list={JSON.stringify(guests.map((g) => [g.key, g.name]))}
-></span>
-<script>
-  import { selectedGuest } from "../scripts/guest-session";
-  function update() {
-    const guest = selectedGuest();
-    document
-      .querySelectorAll<HTMLElement>("[data-guest-name]")
-      .forEach((el) => {
-        el.dataset.fallback ??= el.textContent || "";
-        el.textContent = guest?.name ?? el.dataset.fallback;
-      });
-    document
-      .querySelectorAll<HTMLElement>("[data-selected-only]")
-      .forEach((el) => (el.hidden = !guest));
-    document
-      .querySelectorAll<HTMLElement>("[data-unselected-only]")
-      .forEach((el) => (el.hidden = !!guest));
+<script define:vars={{ identities, storageKey, unsetName, home, schedule, picker }}>
+  // Validate before the sidebar and page content can paint.
+  function readKey() {
+    try {
+      return localStorage.getItem(storageKey);
+    } catch {
+      return null;
+    }
   }
-  update();
-  window.addEventListener("pageshow", update);
+  const saved = readKey();
+  const guest = identities.find(([key]) => key === saved);
+  const root = document.documentElement;
+  root.dataset.selectedName = guest?.[1] ?? unsetName;
+  if (guest) {
+    root.dataset.guestKey = guest[0];
+    root.dataset.guestTable = guest[2];
+  }
 
-  document
-    .querySelectorAll<HTMLButtonElement>("[data-clear-storage]")
-    .forEach((button) => {
-      button.addEventListener("click", () => {
-        try {
-          localStorage.clear();
-        } catch {
-          button.textContent = "Local storage is unavailable";
-          return;
-        }
-        window.location.assign(button.dataset.clearStorage!);
-      });
+  if (!guest && !picker) {
+    root.hidden = true;
+    location.replace(home + "?next=" + encodeURIComponent(
+      location.pathname + location.search + location.hash
+    ));
+  } else if (guest && picker && !new URLSearchParams(location.search).has("change")) {
+    location.replace(schedule);
+  }
+
+  // Revalidate restored history entries and changes made in other tabs.
+  function checkSession() {
+    if (readKey() !== saved) location.reload();
+  }
+  window.addEventListener("pageshow", checkSession);
+  window.addEventListener("storage", checkSession);
+</script>
+<script>
+  import { storageKey } from "../scripts/guest-session";
+  document.querySelectorAll<HTMLElement>("main [data-guest-name]").forEach((element) => {
+    element.textContent = document.documentElement.dataset.selectedName!;
+  });
+  document.querySelectorAll<HTMLButtonElement>("[data-clear-storage]").forEach((button) => {
+    button.addEventListener("click", () => {
+      try {
+        localStorage.removeItem(storageKey);
+        location.replace(button.dataset.clearStorage!);
+      } catch {
+        button.textContent = "Local storage is unavailable";
+      }
     });
+  });
 </script>

@@ -1,0 +1,1 @@
+var e=`jeffrey-marta:wedding:guest:v1`;function t(t){try{return localStorage.setItem(e,t),localStorage.getItem(e)===t}catch{return!1}}export{e as n,t};

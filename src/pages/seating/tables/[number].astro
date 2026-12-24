@@ -34,17 +34,11 @@ const { table } = Astro.props;
 </Layout>
 <script>
   import "../../../scripts/seating-back";
-  import { selectedGuest } from "../../../scripts/guest-session";
-  function update() {
-    const guest = selectedGuest();
-    document
-      .querySelectorAll<HTMLElement>("[data-table-guest]")
-      .forEach((el) => {
-        const mine = guest?.key === el.dataset.tableGuest;
-        el.classList.toggle("own-seat", mine);
-        el.querySelector("small")!.hidden = !mine;
-      });
+  const { guestKey } = document.documentElement.dataset;
+  const seat = Array.from(document.querySelectorAll<HTMLElement>("[data-table-guest]"))
+    .find((row) => row.dataset.tableGuest === guestKey);
+  if (seat) {
+    seat.classList.add("own-seat");
+    seat.querySelector("small")!.hidden = false;
   }
-  update();
-  window.addEventListener("pageshow", update);
 </script>
