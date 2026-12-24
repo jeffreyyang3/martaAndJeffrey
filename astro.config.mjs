@@ -11,7 +11,7 @@ const commitTime =
 
 export default defineConfig({
   output: "static",
-  base: process.env.BASE_PATH || "/",
+  base: "/",
   trailingSlash: "always",
   devToolbar: { enabled: false },
   prefetch: true,

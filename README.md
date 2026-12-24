@@ -15,20 +15,13 @@ Run `npx astro check` for TypeScript and template diagnostics. Run `npm run buil
 
 ## GitHub Pages
 
-For a project site, set the base to the repository path during both build and preview.
-
-```sh
-BASE_PATH=/martaAndJeffrey npm run build
-BASE_PATH=/martaAndJeffrey npm run preview
-```
-
-Open the printed local address with `/martaAndJeffrey/` appended. For deployment, upload the contents of `dist/` as the GitHub Pages artifact or copy them into the configured Pages publishing branch. Include the generated `.nojekyll` file and the entire `_astro/` directory. For a custom domain served at its root, omit `BASE_PATH`.
+GitHub Pages serves the site at https://jeffreyandmarta.fun/ from the root of the domain. Astro copies `public/CNAME` and `public/.nojekyll` into the output on each build. Run `npm run preview` after a local build to check the site at the printed address.
 
 For the current `main /docs` setup, stamp the generated site with the same timestamp as the commit that publishes it.
 
 ```sh
 pages_commit_time=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-COMMIT_TIME="$pages_commit_time" BASE_PATH=/martaAndJeffrey npm run build -- --outDir docs
+COMMIT_TIME="$pages_commit_time" npm run build -- --outDir docs
 git add -- docs
 GIT_COMMITTER_DATE="$pages_commit_time" git commit --date="$pages_commit_time" -m "Update published site"
 git push origin main
@@ -63,7 +56,7 @@ Replace the temporary timeline, confirm the ceremony order, and supply the final
 
 ## Verification
 
-The production build was tested under `/martaAndJeffrey/`. Automated checks resolved the generated internal links and assets, exercised guest selection, reload and returning visits, changed identity, matched personal notes and table assignments, and verified that friend searches preserve identity. Chrome checks covered stale and unavailable storage, the JavaScript-disabled mobile menu and hymn, Escape dismissal, reduced motion, narrow layouts at 320 CSS pixels and directional transitions on forward navigation and browser Back.
+The original project-site build was tested under `/martaAndJeffrey/`. Automated checks resolved the generated internal links and assets, exercised guest selection, reload and returning visits, changed identity, matched personal notes and table assignments, and verified that friend searches preserve identity. Chrome checks covered stale and unavailable storage, the JavaScript-disabled mobile menu and hymn, Escape dismissal, reduced motion, narrow layouts at 320 CSS pixels and directional transitions on forward navigation and browser Back.
 
 | Local production measurement | Result |
 | --- | --- |

@@ -3,7 +3,7 @@
 ## Sidebar commit time and GitHub Pages
 
 - Always show the latest site commit time in the shared sidebar on every published page, including the mobile navigation drawer. Keep the existing `Last commit` label, Pacific time display, and ISO timestamp in the `<time>` element.
-- Before publishing, build into `docs/` with `BASE_PATH=/martaAndJeffrey` and `COMMIT_TIME` set to the publishing commit's committer timestamp. Use the same timestamp for the build and commit as shown in the README.
+- Before publishing, build into `docs/` at the root of `jeffreyandmarta.fun` with `COMMIT_TIME` set to the publishing commit's committer timestamp. Use the same timestamp for the build and commit as shown in the README.
 - If the publishing tool assigns the commit time automatically, commit the source changes first. Rebuild with that commit's actual committer timestamp, then commit only the generated output. The sidebar should show the source commit time for this two-commit workflow.
 - Verify the timestamp on every generated page and regenerate the offline manifest whenever the generated HTML changes. Push to `main` and confirm that the GitHub Pages deployment succeeds.
 
