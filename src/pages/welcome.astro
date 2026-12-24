@@ -8,11 +8,12 @@ import "../styles/guest-pages.css";
 <Layout title="Welcome!">
   <article
     class="guest-page welcome-letter"
+    hidden
     data-notes={JSON.stringify(guests.map((g) => [g.key, g.note]))}
   >
     <p class="guest-kicker">A note from the couple</p>
     <h1>
-      Welcome, <span data-guest-name>Name Unset</span>
+      Welcome, <span data-welcome-name>Name Unset</span>
     </h1>
     <div class="letter-rule"></div>
     <p data-note class="note-text">
@@ -21,13 +22,16 @@ import "../styles/guest-pages.css";
     <a class="guest-button" href={url("/schedule/")}>
       View the day’s schedule <span aria-hidden="true">→</span>
     </a>
+    <script is:inline>
+      {
+        // Reveal the complete letter together, without waiting for deferred modules.
+        const letter = document.currentScript.parentElement;
+        const { guestKey, selectedName } = document.documentElement.dataset;
+        const note = JSON.parse(letter.dataset.notes).find(([key]) => key === guestKey);
+        if (selectedName) letter.querySelector("[data-welcome-name]").textContent = selectedName;
+        if (note) letter.querySelector("[data-note]").textContent = note[1];
+        letter.hidden = false;
+      }
+    </script>
   </article>
 </Layout>
-<script>
-  const { guestKey } = document.documentElement.dataset;
-  const notes: [string, string][] = JSON.parse(
-    document.querySelector<HTMLElement>("[data-notes]")!.dataset.notes!,
-  );
-  const note = notes.find(([key]) => key === guestKey);
-  if (note) document.querySelector("[data-note]")!.textContent = note[1];
-</script>
