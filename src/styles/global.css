@@ -303,8 +303,11 @@ main {
   letter-spacing: 3.2px;
   font-size: 11px;
 }
-html:not([data-guest-key]) :is(.navigation-label, nav, .sidebar-foot > svg, .sidebar-foot strong, .sidebar-foot a, .sidebar-foot button) {
+html:not([data-guest-key]) :is(.rail, #open-menu) {
   display: none;
+}
+html:not([data-guest-key]) :is(header, main) {
+  margin-inline: auto;
 }
 .find-panel {
   max-width: 32rem;
