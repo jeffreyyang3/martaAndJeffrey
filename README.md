@@ -46,7 +46,7 @@ git push origin main
 | `src/data/wedding.json` | Names and wedding date. |
 | `src/data/schedule.json` | Temporary event times and contextual links. |
 | `src/data/ceremony.json` | Illustrative service order, hymn text, refrain and editable singing sequence. |
-| `src/data/couple.json`, `src/assets/couple.jpg` | Replaceable introduction, thank-you, photograph and alternative text. Astro generates responsive WebP files. |
+| `src/data/couple.json`, `src/assets/grass.webp` | About the Couple story and offline-cached WebP photo. |
 
 The shared layout uses ordinary links, a persistent desktop sidebar and a native modal dialog on mobile. The schedule, hymn, directory and table lists render at build time.
 
@@ -60,7 +60,7 @@ The sidebar shows when the current browser is ready offline.
 
 ## Content awaiting confirmation
 
-Replace the temporary timeline, confirm the ceremony order, and supply the final portrait and couple introduction. The sample hymn uses Charles Wesley’s public-domain text as printed in Psalter Hymnal (Gray), number 267. The Enfield arrangement is the intended musical setting. Confirm the authorized words, sequence and repetitions before the ceremony. [Hymn text](https://hymnary.org/hymn/PsH/267) · [Hymnal rights notice](https://hymnary.org/media/fetch/96003) · [Placeholder photograph](https://www.pexels.com/photo/1024993/)
+Replace the temporary timeline and confirm the ceremony order. The sample hymn uses Charles Wesley’s public-domain text as printed in Psalter Hymnal (Gray), number 267. The Enfield arrangement is the intended musical setting. Confirm the authorized words, sequence and repetitions before the ceremony. [Hymn text](https://hymnary.org/hymn/PsH/267) · [Hymnal rights notice](https://hymnary.org/media/fetch/96003)
 
 ## Verification
 

@@ -1,56 +1,29 @@
 ---
-import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
-import photo from "../assets/couple.jpg";
-import copy from "../data/couple.json";
-import wedding from "../data/wedding.json";
+import photo from "../assets/grass.webp";
+import paragraphs from "../data/couple.json";
 ---
 
 <Layout title="About the Couple">
-  <article class="reading">
-    <p class="eyebrow">About the couple</p>
-    <h1>{wedding.names}</h1>
-    <p>{copy.intro}</p>
-    <figure>
-      <Image
-        src={photo}
-        alt={copy.photoAlt}
-        widths={[480, 800, 1100]}
-        sizes="(max-width: 700px) 90vw, 660px"
-        format="webp"
-        quality={75}
-        loading="eager"
-        fetchpriority="high"
-      />
-      <figcaption>Illustrative wedding portrait</figcaption>
-    </figure>
-    <h2>A note of thanks</h2>
-    <p>{copy.thanks}</p>
-    <p class="signature">
-      With love, <br />
-      {wedding.names}
-    </p>
+  <article class="reading" aria-label="About the Couple">
+    <img
+      src={photo.src}
+      width={photo.width}
+      height={photo.height}
+      alt=""
+      loading="lazy"
+      decoding="async"
+      fetchpriority="low"
+    />
+    {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
   </article>
 </Layout>
+
 <style>
-  figure {
-    margin: 2rem 0;
-  }
   img {
-    width: 100%;
-    height: auto;
     display: block;
-    filter: saturate(0.65);
-  }
-  figcaption {
-    font-size: 0.78rem;
-    margin-top: 0.45rem;
-    color: #57685e;
-  }
-  .signature {
-    font:
-      italic 1.4rem/1.5 Georgia,
-      serif;
-    color: #425d4b;
+    width: min(100%, 160px);
+    margin: 0 auto 1.5rem;
+    height: auto;
   }
 </style>
