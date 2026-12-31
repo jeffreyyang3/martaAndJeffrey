@@ -154,7 +154,7 @@ form.onsubmit = async (event) => {
       .catch(() => null);
     if (!bytes) {
       notice(
-        "We couldn’t unlock uploads. Check the RSVP password and try again.",
+        "Wrong password, check your email or ask a friend for the password from the RSVP!",
       );
       pass.disabled = false;
       pass.focus();
