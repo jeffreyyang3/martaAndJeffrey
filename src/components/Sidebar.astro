@@ -19,13 +19,8 @@ const prefetch = drawer ? "tap" : undefined;
 ---
 
 <div class="identity" tabindex={drawer ? -1 : undefined} autofocus={drawer}>
-  <div class="monogram">
-    J<span>&</span>M
-  </div>
-  <div>
-    {wedding.names}
-    <small>{wedding.dateLabel.toUpperCase()}</small>
-  </div>
+  {wedding.names}
+  <small>{wedding.dateLabel.toUpperCase()}</small>
 </div>
 
 <div class="navigation-label">WEDDING DAY</div>
