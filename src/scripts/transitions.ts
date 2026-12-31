@@ -6,9 +6,9 @@ type Activation = {
   entry: Entry | null;
 };
 
+const pickerPath = url("/");
 const seatingPath = url("/seating/");
-function seatingLevel(entry: Entry) {
-  const path = new URL(entry.url).pathname;
+function seatingLevel(path: string) {
   if (!path.startsWith(seatingPath)) return 0;
   const route = path.slice(seatingPath.length);
   if (!route) return 1;
@@ -30,8 +30,14 @@ for (const name of ["pageswap", "pagereveal"])
       (window as Window & { navigation?: { activation?: Activation } })
         .navigation?.activation;
     if (!e.viewTransition?.types || !a?.from || !a.entry) return;
-    const from = seatingLevel(a.from);
-    const to = seatingLevel(a.entry);
+    const fromPath = new URL(a.from.url).pathname;
+    const toPath = new URL(a.entry.url).pathname;
+    if (fromPath === pickerPath || toPath === pickerPath) {
+      e.viewTransition.types.add("guest-picker");
+      return;
+    }
+    const from = seatingLevel(fromPath);
+    const to = seatingLevel(toPath);
     if (from && to && from !== to) {
       e.viewTransition.types.add(to > from ? "seating-push" : "seating-pop");
     }

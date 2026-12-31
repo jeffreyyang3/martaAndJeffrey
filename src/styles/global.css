@@ -363,9 +363,18 @@ main {
 ::view-transition-group(header-title) {
   animation: none;
 }
+/* The picker can add or remove the sidebar. Fade both layouts at their own widths. */
+html:active-view-transition-type(guest-picker) :is(main, .header-title) {
+  view-transition-name: none;
+}
+html:active-view-transition-type(guest-picker)::view-transition-old(root) {
+  display: block;
+}
+html:active-view-transition-type(guest-picker)::view-transition-old(root),
 ::view-transition-old(content) {
   animation: page-out var(--page-transition-duration) ease-in-out both;
 }
+html:active-view-transition-type(guest-picker)::view-transition-new(root),
 ::view-transition-new(content) {
   animation: page-in var(--page-transition-duration) ease-in-out both;
 }
