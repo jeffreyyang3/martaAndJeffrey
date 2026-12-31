@@ -50,6 +50,7 @@ const picker = Astro.url.pathname === home;
   document.querySelectorAll<HTMLButtonElement>("[data-clear-storage]").forEach((button) => {
     button.addEventListener("click", () => {
       try {
+        localStorage.removeItem("jeffrey-marta:wedding:photos:v1");
         localStorage.removeItem(storageKey);
         location.replace(button.dataset.clearStorage!);
       } catch {

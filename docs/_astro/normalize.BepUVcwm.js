@@ -1,0 +1,1 @@
+function e(e){return e.normalize(`NFKD`).replace(/\p{M}/gu,``).toLowerCase().replace(/[^\p{L}\p{N}]+/gu,` `).trim()}function t(e,t){let n=t.split(` `),r=e.split(` `);return n.every(e=>r.some(t=>t.includes(e)))||e.replaceAll(` `,``).includes(t.replaceAll(` `,``))}export{e as n,t};

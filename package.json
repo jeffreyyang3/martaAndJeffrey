@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "build:photos": "node scripts/build-photos.mjs"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

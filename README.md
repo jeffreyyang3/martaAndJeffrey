@@ -1,6 +1,6 @@
 # Jeffrey & Marta’s wedding day companion
 
-A mobile-first digital program for March 6, 2027. Guests can choose their name, read their note, follow the ceremony and find their reception table. The production build contains 23 directly addressable HTML pages, including all 15 table pages.
+A mobile-first digital program for March 6, 2027. Guests can choose their name, read their note, follow the ceremony and find their reception table. The production build contains 24 directly addressable HTML pages, including all 15 table pages.
 
 ## Local development
 
@@ -13,6 +13,14 @@ npm run dev
 
 Run `npx astro check` for TypeScript and template diagnostics. Run `npm run build` to generate the site at the domain root. Astro writes the output to `dist/`.
 
+## Photo and video uploads
+
+Open `/photo/` after selecting a guest. Each upload uses the normalized guest name and a random UUID. The shared RSVP password unlocks signed forms locally. The browser remembers the forms until expiry or **Forget access**. Only the forms grant upload access. The selected name is self-reported.
+
+For a fresh seven-day window, run `npm run build:photos` in a shell with `WEDDING_PASSWORD` set. This calls `~/code/wedding-upload-generator`, which uses the dedicated signing key in macOS Keychain. The command updates `public/upload-policy.enc.json` and builds locally. Check the printed Pacific expiration time. Use the publishing steps below and include the encrypted file in the commit. Renew shortly before the wedding. Ordinary builds preserve the policy and never require the generator. Use port 4321 on localhost or 127.0.0.1 for local uploads.
+
+The private bucket accepts signed POSTs under `wedding-uploads/` up to 250 MB each. S3 checks declared types, not file contents. Local tests use the same folder. UUIDs prevent accidental collisions in practice, but a known key can be overwritten and versioning is off. Anyone can try password guesses offline. Anyone holding an unlocked form can reuse it until expiry, even after a rebuild. There is no aggregate quota. Disable the signer key to revoke outstanding forms. Never commit keys, passwords or unlocked forms.
+
 ## GitHub Pages
 
 GitHub Pages serves the site at https://jeffreyandmarta.fun/ from the root of the domain. Astro copies `public/CNAME` and `public/.nojekyll` into the output on each build. Run `npm run preview` after a local build to check the site at the printed address.
@@ -22,7 +30,7 @@ For the current `main /docs` setup, stamp the generated site with the same times
 ```sh
 pages_commit_time=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 COMMIT_TIME="$pages_commit_time" npm run build -- --outDir docs
-git add -- docs
+git add -- docs public/upload-policy.enc.json
 GIT_COMMITTER_DATE="$pages_commit_time" git commit --date="$pages_commit_time" -m "Update published site"
 git push origin main
 ```
