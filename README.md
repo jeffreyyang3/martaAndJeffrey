@@ -41,8 +41,8 @@ git push origin main
 
 | Source | Purpose |
 | --- | --- |
-| `src/data/guests.json` | Unmodified copy of the supplied Desktop file. Each original name key identifies a guest. |
-| `src/lib/guests.ts` | Validates records at build time, preserves mixed case, prepares searchable names, sorts guests and groups tables numerically. An optional explicit `displayName` overrides formatting. |
+| `src/data/guests.json` | Each key combines First Name and Last Name from the December 30, 2026 CSV, regardless of RSVP. Table numbers and notes are placeholders. |
+| `src/lib/guests.ts` | Validates records at build time, uses each key verbatim for display, normalizes names for search, sorts guests and groups tables numerically. |
 | `src/data/wedding.json` | Names and wedding date. |
 | `src/data/schedule.json` | Temporary event times and contextual links. |
 | `src/data/ceremony.json` | Illustrative service order, hymn text, refrain and editable singing sequence. |

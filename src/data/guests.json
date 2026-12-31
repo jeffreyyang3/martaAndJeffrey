@@ -1,449 +1,309 @@
 {
-  "marta": {
-    "tableNumber": 1,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "mom kwak": {
-    "tableNumber": 2,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "dad kwak": {
-    "tableNumber": 3,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "julie kwak": {
-    "tableNumber": 4,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "phil chung": {
-    "tableNumber": 5,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "simon kwak": {
-    "tableNumber": 6,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "turkey aunt": {
-    "tableNumber": 7,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "turkey uncle": {
+  "Yun Kang": {
     "tableNumber": 8,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
-  "taeyong kwak": {
+  "Eugenee Lee": {
     "tableNumber": 9,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
-  "taeyong wife": {
+  "Noel Park": {
     "tableNumber": 10,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
-  "pastor peter kim": {
-    "tableNumber": 11,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "esther kim": {
+  "Michelle Hong": {
     "tableNumber": 12,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
-  "pastor peter chung": {
-    "tableNumber": 13,
+  "Kyle Racewicz": {
+    "tableNumber": 3,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
-  "becky chung": {
+  "Michelle Ruan": {
+    "tableNumber": 2,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Kat Pak": {
+    "tableNumber": 6,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Esther Yom": {
+    "tableNumber": 11,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Kristie Le": {
     "tableNumber": 14,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
-  "pastor seung kang": {
-    "tableNumber": 15,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "becky kang": {
-    "tableNumber": 1,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "pastor nate kwak": {
-    "tableNumber": 2,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "keziah kwak": {
-    "tableNumber": 3,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "helen syn": {
-    "tableNumber": 4,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "dean syn": {
-    "tableNumber": 5,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "christine moon": {
-    "tableNumber": 6,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "lawrence moon": {
-    "tableNumber": 7,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "yun kang": {
-    "tableNumber": 8,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "eugenee lee": {
-    "tableNumber": 9,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "noel park": {
-    "tableNumber": 10,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "esther yom": {
-    "tableNumber": 11,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "yelim mulawin": {
-    "tableNumber": 12,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "ronnie mulawin": {
+  "Ronnie Mulawin": {
     "tableNumber": 13,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
-  "kristie le": {
-    "tableNumber": 14,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "luna huynh": {
-    "tableNumber": 15,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "jane kim": {
-    "tableNumber": 1,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "jenny kim": {
-    "tableNumber": 2,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "eunice roesadi": {
-    "tableNumber": 3,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "raymond roesadi": {
-    "tableNumber": 4,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "chloe singhavong": {
-    "tableNumber": 5,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "chris singhavong": {
-    "tableNumber": 6,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "ashley thomas": {
-    "tableNumber": 7,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "chris thomas": {
-    "tableNumber": 8,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "irene lee": {
-    "tableNumber": 9,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "jeremiah lee": {
-    "tableNumber": 10,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "jen choi": {
-    "tableNumber": 11,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "jason choi": {
+  "Yelim Mulawin": {
     "tableNumber": 12,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
-  "james hong": {
+  "Dean Syn": {
+    "tableNumber": 5,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Helen Syn": {
+    "tableNumber": 4,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Esther Kim": {
+    "tableNumber": 12,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Peter Kim": {
+    "tableNumber": 7,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Peter Chung": {
+    "tableNumber": 15,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Becky Chung": {
+    "tableNumber": 14,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Becky Kang": {
+    "tableNumber": 1,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Seung Kang": {
+    "tableNumber": 2,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Christine Moon": {
+    "tableNumber": 6,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Lawrence Moon": {
+    "tableNumber": 7,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Stephen Moes": {
+    "tableNumber": 10,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Nicole Moes": {
+    "tableNumber": 9,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Julie Kwak": {
+    "tableNumber": 4,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Philip Chung": {
+    "tableNumber": 3,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Jeffrey Lo": {
+    "tableNumber": 4,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Kyle Whang": {
+    "tableNumber": 5,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Yuen Chen": {
+    "tableNumber": 7,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Sean Chen": {
+    "tableNumber": 6,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Beatriz Lim": {
+    "tableNumber": 5,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Mark Lim": {
+    "tableNumber": 7,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Loro Jun": {
+    "tableNumber": 1,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Joseph Jun": {
+    "tableNumber": 8,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Jen Choi": {
+    "tableNumber": 11,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Jason Choi": {
+    "tableNumber": 12,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Susan Fangre": {
+    "tableNumber": 15,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Chris Fangre": {
+    "tableNumber": 1,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Keziah Kwak": {
+    "tableNumber": 3,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "James Hong": {
     "tableNumber": 13,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
-  "diane hong": {
+  "Diane Hong": {
     "tableNumber": 14,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
-  "elder joseph jun": {
-    "tableNumber": 15,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "loro jun": {
-    "tableNumber": 1,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "sharon nam": {
+  "Sharon Nam": {
     "tableNumber": 2,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
-  "tim lam": {
-    "tableNumber": 3,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "jeffrey lo": {
-    "tableNumber": 4,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "kyle whang": {
-    "tableNumber": 5,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "sean chen": {
-    "tableNumber": 6,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "yuen chen": {
-    "tableNumber": 7,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "vanessa yu": {
-    "tableNumber": 8,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "nicole moes": {
-    "tableNumber": 9,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "stephen moes": {
-    "tableNumber": 10,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "holly gao": {
+  "Holly Gao": {
     "tableNumber": 11,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
-  "michelle hong": {
-    "tableNumber": 12,
+  "Raymond Roesadi": {
+    "tableNumber": 4,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
-  "miriam gin": {
+  "Eunice Roesadi": {
+    "tableNumber": 3,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Jisang Kwak": {
+    "tableNumber": 9,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Hyokyoung Kwak": {
     "tableNumber": 13,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
-  "eric gin": {
-    "tableNumber": 14,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "susan fangre": {
-    "tableNumber": 15,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "chris fangre": {
-    "tableNumber": 1,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "michelle ruan": {
-    "tableNumber": 2,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "kyle": {
-    "tableNumber": 3,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "pastor mark lim": {
-    "tableNumber": 4,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "beatriz lim": {
-    "tableNumber": 5,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "kat pak": {
+  "Simon Kwak": {
     "tableNumber": 6,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
-  "jeffrey": {
-    "tableNumber": 7,
+  "Luna Huynh": {
+    "tableNumber": 15,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
-  "Jing-Yi Xu": {
+  "Jane Kim": {
+    "tableNumber": 1,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Jenny Kim": {
+    "tableNumber": 2,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Chris Singhavong": {
+    "tableNumber": 6,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Chloe Singhavong": {
+    "tableNumber": 5,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Chris Thomas": {
     "tableNumber": 8,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
-  "Ge-Fang Yang": {
-    "tableNumber": 9,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "Rachel Chuang": {
+  "Jeremiah Lee": {
     "tableNumber": 10,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
-  "Chris Chuang": {
-    "tableNumber": 11,
+  "Irene Lee": {
+    "tableNumber": 9,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
-  "Min Li": {
-    "tableNumber": 12,
+  "Timothy Lam": {
+    "tableNumber": 15,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Vanessa Yu": {
+    "tableNumber": 8,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Miriam Gin": {
+    "tableNumber": 13,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Eric Gin": {
+    "tableNumber": 14,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Jennifer Yoon": {
+    "tableNumber": 1,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Kevin Yoon": {
+    "tableNumber": 2,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Esther Lee": {
+    "tableNumber": 3,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Lee Lee": {
+    "tableNumber": 4,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Katrina Chang": {
+    "tableNumber": 14,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
   "Tianbing Xu": {
     "tableNumber": 13,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
-  "Bella Xu": {
-    "tableNumber": 14,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "Tjing Tse": {
-    "tableNumber": 15,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "Alan Tse": {
-    "tableNumber": 1,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "Terence Kim": {
-    "tableNumber": 2,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "Sami Kim": {
-    "tableNumber": 3,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "Chris Tang": {
+  "Michael Chung": {
     "tableNumber": 4,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "Anna Tang": {
-    "tableNumber": 5,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
   "Matt Cheng": {
     "tableNumber": 6,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
-  "Lily Cheng": {
-    "tableNumber": 7,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "Karl Muhs": {
-    "tableNumber": 8,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "Joanna Muhs": {
-    "tableNumber": 9,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "Jane Leu": {
-    "tableNumber": 10,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "Joshua Leu": {
-    "tableNumber": 11,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "Barry Lawlor": {
-    "tableNumber": 12,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "Erica Lawlor": {
-    "tableNumber": 13,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "Moriah Jewett": {
-    "tableNumber": 14,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "Ashley Kim": {
-    "tableNumber": 15,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "Andy Shin": {
-    "tableNumber": 1,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "Lily Shin": {
-    "tableNumber": 2,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "Ji-Sub Chung": {
+  "Mindy Park": {
     "tableNumber": 3,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "Hannah Chung": {
-    "tableNumber": 4,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
   "Andy Kang": {
     "tableNumber": 5,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
-  "Carolyn Kang": {
-    "tableNumber": 6,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "Matt Chung": {
-    "tableNumber": 7,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "Winggo Tse": {
-    "tableNumber": 8,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "Angie Tse": {
-    "tableNumber": 9,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "Olympia Li": {
-    "tableNumber": 10,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "Colin Chen": {
-    "tableNumber": 11,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "Alan Hong": {
-    "tableNumber": 12,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "Daniel C. Kim": {
-    "tableNumber": 13,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "Lauryn Kim": {
-    "tableNumber": 14,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "John Kim": {
-    "tableNumber": 15,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "Angela Kim": {
+  "Andy Shin": {
     "tableNumber": 1,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
-  "David Park": {
+  "Erica Lawlor": {
+    "tableNumber": 13,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Joycelyn Zhang": {
+    "tableNumber": 12,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Katelyn Lau": {
     "tableNumber": 2,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
-  "Mindy Park": {
-    "tableNumber": 3,
+  "Barry Lawlor": {
+    "tableNumber": 12,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
-  "Michael Chung": {
-    "tableNumber": 4,
+  "Danny Zhang": {
+    "tableNumber": 11,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
-  "Alice Chung": {
-    "tableNumber": 5,
+  "Terence Kim": {
+    "tableNumber": 2,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
-  "Abraham Cheung": {
-    "tableNumber": 6,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "Travis Vo": {
+  "Kara Sekretova": {
     "tableNumber": 7,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
@@ -451,80 +311,256 @@
     "tableNumber": 8,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
-  "Coleman Ho": {
-    "tableNumber": 9,
+  "Angela Kim": {
+    "tableNumber": 1,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
-  "Grace Ho": {
-    "tableNumber": 10,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "Danny Zhang": {
-    "tableNumber": 11,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "Joycelyn Zhang": {
-    "tableNumber": 12,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "Brian Chang": {
-    "tableNumber": 13,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "Katrina Chang": {
-    "tableNumber": 14,
+  "Carolyn Kang": {
+    "tableNumber": 6,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
   "Chris Shum": {
     "tableNumber": 15,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
-  "Manfred Lau": {
-    "tableNumber": 1,
+  "Karl Muhs": {
+    "tableNumber": 8,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
-  "Katelyn Lau": {
-    "tableNumber": 2,
+  "Jane Leu": {
+    "tableNumber": 10,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
-  "Lila Lam": {
-    "tableNumber": 3,
+  "Alan Hong": {
+    "tableNumber": 12,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
-  "Amy Cheung": {
-    "tableNumber": 4,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "Celeste Li": {
-    "tableNumber": 5,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "Daniel M. Kim": {
-    "tableNumber": 6,
-    "welcomeNote": "Placeholder personalized welcome note!"
-  },
-  "Kara Sekretova": {
-    "tableNumber": 7,
+  "Ethan Chuang": {
+    "tableNumber": 12,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
   "Vasek Sekretova": {
     "tableNumber": 8,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
-  "Harry Koo": {
-    "tableNumber": 9,
+  "Joshua Leu": {
+    "tableNumber": 11,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
-  "Jason Chang": {
-    "tableNumber": 10,
+  "Lauryn Kim": {
+    "tableNumber": 14,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
   "Chris Lim": {
     "tableNumber": 11,
     "welcomeNote": "Placeholder personalized welcome note!"
   },
-  "Ethan Chuang": {
+  "Rachel Chuang": {
+    "tableNumber": 10,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Ashley Kim": {
+    "tableNumber": 15,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Travis Vo": {
+    "tableNumber": 7,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Daniel C. Kim": {
+    "tableNumber": 13,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Ji-Sub Chung": {
+    "tableNumber": 3,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Moriah Jewett": {
+    "tableNumber": 14,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Jing-Yi Xu": {
+    "tableNumber": 8,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Lily Cheng": {
+    "tableNumber": 7,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Olympia Li": {
+    "tableNumber": 10,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Harry Koo": {
+    "tableNumber": 9,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Lila Lam": {
+    "tableNumber": 3,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Grace Ho": {
+    "tableNumber": 10,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "John Kim": {
+    "tableNumber": 15,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Joanna Muhs": {
+    "tableNumber": 9,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Manfred Lau": {
+    "tableNumber": 1,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Sami Kim": {
+    "tableNumber": 3,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Bella Xu": {
+    "tableNumber": 14,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Daniel M. Kim": {
+    "tableNumber": 6,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Colin Chen": {
+    "tableNumber": 11,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "David Park": {
+    "tableNumber": 2,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Hannah Chung": {
+    "tableNumber": 4,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Min Li": {
     "tableNumber": 12,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Coleman Ho": {
+    "tableNumber": 9,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Celeste Li": {
+    "tableNumber": 5,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Lily Shin": {
+    "tableNumber": 2,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Anna Tang": {
+    "tableNumber": 5,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Chris Tang": {
+    "tableNumber": 4,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Alan Tse": {
+    "tableNumber": 1,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Abraham Cheung": {
+    "tableNumber": 6,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Brian Chang": {
+    "tableNumber": 13,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Amy Cheung": {
+    "tableNumber": 4,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Alice Chung": {
+    "tableNumber": 5,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Jason Chang": {
+    "tableNumber": 10,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Ge-Fang Yang": {
+    "tableNumber": 9,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Tjing Tse": {
+    "tableNumber": 15,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Matt Chung": {
+    "tableNumber": 7,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Chris Chuang": {
+    "tableNumber": 11,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Lyanna Ho": {
+    "tableNumber": 5,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Steven Suh": {
+    "tableNumber": 7,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Ashley Hamamoto": {
+    "tableNumber": 8,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Nathaniel Kwak": {
+    "tableNumber": 9,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Dorothy Lee": {
+    "tableNumber": 10,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Chris Luo": {
+    "tableNumber": 11,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Daniel Carns": {
+    "tableNumber": 13,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Daniel Kim": {
+    "tableNumber": 14,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Ping Chen": {
+    "tableNumber": 15,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Vicky Qian": {
+    "tableNumber": 1,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Tony Yu": {
+    "tableNumber": 2,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Cody Wang": {
+    "tableNumber": 3,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Norah Wu": {
+    "tableNumber": 4,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Youngil Choi": {
+    "tableNumber": 5,
+    "welcomeNote": "Placeholder personalized welcome note!"
+  },
+  "Youngbok Choi": {
+    "tableNumber": 6,
     "welcomeNote": "Placeholder personalized welcome note!"
   }
 }

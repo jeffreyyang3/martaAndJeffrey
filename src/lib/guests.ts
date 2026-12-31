@@ -8,30 +8,20 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 function prepareGuest(key: string, record: unknown) {
   if (!key.trim() || !isRecord(record))
     throw new Error("Invalid guest record for " + key);
-  const { tableNumber, welcomeNote, displayName } = record;
+  const { tableNumber, welcomeNote } = record;
   if (
     typeof tableNumber !== "number" ||
     !Number.isSafeInteger(tableNumber) ||
     tableNumber < 1 ||
-    typeof welcomeNote !== "string" ||
-    (displayName !== undefined &&
-      (typeof displayName !== "string" || !displayName.trim()))
+    typeof welcomeNote !== "string"
   ) {
     throw new Error("Invalid guest fields for " + key);
   }
 
-  const original = key.trim();
-  const name =
-    displayName ??
-    (original !== original.toLowerCase()
-      ? original
-      : original.replace(/(^|[\s’'-])\p{L}/gu, (letter) =>
-          letter.toUpperCase(),
-        ));
   return {
     key,
-    name,
-    search: normalizeName(name),
+    name: key,
+    search: normalizeName(key),
     table: tableNumber,
     note: welcomeNote,
   };
