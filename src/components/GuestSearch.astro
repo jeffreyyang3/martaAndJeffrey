@@ -85,8 +85,20 @@ const list = guests.map(({ key, name, search, table }) =>
         picker.append(...guests.map(({ name, key }) => new Option(name, key)));
         picker.addEventListener("change", () => {
           const key = picker.value;
+          if (!key || !chooseGuest(key)) {
+            picker.selectedIndex = 0;
+            return;
+          }
+          // Let the native picker close and paint before capturing the outgoing page.
+          picker.blur();
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            const link = document.createElement("a");
+            link.href = destination;
+            link.click();
+          }));
+        });
+        window.addEventListener("pageshow", () => {
           picker.selectedIndex = 0;
-          if (key && chooseGuest(key)) location.assign(destination);
         });
       }
       function render() {
