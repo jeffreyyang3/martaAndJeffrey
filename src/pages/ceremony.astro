@@ -18,7 +18,7 @@ const { hymn, scripture } = ceremony;
       ))}
     </ol>
     <section id="hymn" aria-labelledby="hymn-title">
-      <p class="eyebrow">Congregational hymn</p>
+      <p class="section-label">Congregational hymn</p>
       <h2 id="hymn-title">{hymn.title}</h2>
       <p>
         Words by {hymn.author}
@@ -38,8 +38,8 @@ const { hymn, scripture } = ceremony;
       ))}
     </section>
     <section id="scripture" aria-labelledby="scripture-title">
-      <p class="eyebrow">Scripture reading</p>
-      <h2 id="scripture-title">{scripture.reference} ({scripture.translation})</h2>
+      <p class="section-label">Scripture reading</p>
+      <h2 id="scripture-title">{scripture.reference}</h2>
       {scripture.paragraphs.map((verses, index) => {
         const firstVerse = scripture.firstVerse + scripture.paragraphs
           .slice(0, index).reduce((count, paragraph) => count + paragraph.length, 0);
@@ -51,7 +51,7 @@ const { hymn, scripture } = ceremony;
           </p>
         );
       })}
-      <p><small>{scripture.copyright}</small></p>
+      <p><small>{scripture.translation} · {scripture.copyright}</small></p>
     </section>
   </article>
 </Layout>
@@ -97,6 +97,11 @@ const { hymn, scripture } = ceremony;
   #scripture h2 {
     font-size: 2.2rem;
     margin: 0.4rem 0;
+  }
+  .section-label {
+    margin: 0;
+    font: 600 0.875rem/1.5 system-ui;
+    color: #52695b;
   }
   .stanza {
     margin-top: 1.6rem;
