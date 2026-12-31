@@ -43,6 +43,11 @@ const list = guests.map(({ key, name, search, table }) =>
   </label>
   <p class="feedback" role="status"></p>
   <ul class="results" hidden></ul>
+  {mode === "identity" && (
+    <select aria-label="Choose from the guest list" autocomplete="off">
+      <option value="" disabled selected>Or choose from the guest list ↓</option>
+    </select>
+  )}
 </div>
 <noscript>
   <style>
@@ -69,6 +74,21 @@ const list = guests.map(({ key, name, search, table }) =>
       const input = root.querySelector("input")!;
       const results = root.querySelector("ul")!;
       const status = root.querySelector<HTMLElement>("[role=status]")!;
+      function chooseGuest(key: string) {
+        if (saveKey(key)) return true;
+        status.classList.remove("sr-feedback");
+        status.textContent = "Please allow site storage in your browser to continue.";
+        return false;
+      }
+      const picker = root.querySelector("select");
+      if (picker) {
+        picker.append(...guests.map(({ name, key }) => new Option(name, key)));
+        picker.addEventListener("change", () => {
+          const key = picker.value;
+          picker.selectedIndex = 0;
+          if (key && chooseGuest(key)) location.assign(destination);
+        });
+      }
       function render() {
         const query = normalizeName(input.value);
         const matches = query
@@ -87,11 +107,7 @@ const list = guests.map(({ key, name, search, table }) =>
           if (identity) {
             link.href = destination;
             link.addEventListener("click", (event) => {
-              if (!saveKey(guest.key)) {
-                event.preventDefault();
-                status.classList.remove("sr-feedback");
-                status.textContent = "Please allow site storage in your browser to continue.";
-              }
+              if (!chooseGuest(guest.key)) event.preventDefault();
             });
           } else {
             link.href = root.dataset.tables! + guest.table + "/";
@@ -153,6 +169,25 @@ const list = guests.map(({ key, name, search, table }) =>
   }
   .search-field svg {
     flex-shrink: 0;
+  }
+  select {
+    appearance: none;
+    display: block;
+    max-width: 100%;
+    min-height: 44px;
+    margin-top: 0.35rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--green);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+  select:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
   }
   .feedback:empty {
     display: none;
