@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "../layouts/Layout.astro";
 import photo from "../assets/grass.webp";
 import paragraphs from "../data/couple.json";
@@ -6,10 +7,13 @@ import paragraphs from "../data/couple.json";
 
 <Layout title="About the Couple">
   <article class="reading" aria-label="About the Couple">
-    <img
-      src={photo.src}
-      width={photo.width}
-      height={photo.height}
+    <Image
+      src={photo}
+      width={700}
+      widths={[480, 700, 1050]}
+      sizes="auto, (max-width: 760px) 90vw, 700px"
+      format="webp"
+      quality={60}
       alt=""
       loading="lazy"
       decoding="async"
@@ -22,7 +26,7 @@ import paragraphs from "../data/couple.json";
 <style>
   img {
     display: block;
-    width: min(100%, 160px);
+    width: 100%;
     margin: 0 auto 1.5rem;
     height: auto;
   }
