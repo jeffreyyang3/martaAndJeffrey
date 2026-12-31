@@ -2,6 +2,10 @@
 import Layout from "../layouts/Layout.astro";
 import ceremony from "../data/ceremony.json";
 const { hymn, scripture } = ceremony;
+const sectionLinks: Record<string, string> = {
+  "Congregational Hymn": "#hymn",
+  "Scripture Reading": "#scripture",
+};
 ---
 
 <Layout title="Ceremony Program">
@@ -13,7 +17,7 @@ const { hymn, scripture } = ceremony;
     <ol class="order">
       {ceremony.order.map((item) => (
         <li>
-          {item === "Scripture Reading" ? <a href="#scripture">{item}</a> : item}
+          {sectionLinks[item] ? <a href={sectionLinks[item]}>{item}</a> : item}
         </li>
       ))}
     </ol>
