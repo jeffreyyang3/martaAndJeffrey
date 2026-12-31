@@ -11,9 +11,6 @@ const sectionLinks: Record<string, string> = {
 <Layout title="Ceremony Program">
   <article class="reading ceremony-program">
     <h1>Ceremony program</h1>
-    <a class="jump" href="#hymn">
-      Go to hymn lyrics <span aria-hidden="true">↓</span>
-    </a>
     <ol class="order">
       {ceremony.order.map((item) => (
         <li>
@@ -65,12 +62,6 @@ const sectionLinks: Record<string, string> = {
     :global(html:has(.ceremony-program)) {
       scroll-behavior: smooth;
     }
-  }
-  .jump {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    gap: 0.5rem;
   }
   .order {
     padding-left: 2.2rem;
