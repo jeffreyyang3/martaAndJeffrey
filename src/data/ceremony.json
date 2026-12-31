@@ -1,47 +1,37 @@
 {
   "order": [
     "Prelude", "Processional", "Welcome and Opening Prayer",
-    "Congregational Hymn — And Can It Be", "Scripture Reading", "Marriage Exhortation",
+    "Congregational Hymn — Great Is Thy Faithfulness", "Scripture Reading", "Marriage Exhortation",
     "Exchange of Vows", "Exchange of Rings", "Prayer of Blessing", "Pronouncement of Marriage", "Recessional"
   ],
   "hymn": {
-    "title": "And Can It Be",
-    "author": "Charles Wesley",
-    "arrangement": "Enfield",
-    "source": "https://hymnary.org/hymn/PsH/267",
+    "title": "Great Is Thy Faithfulness",
+    "author": "Thomas O. Chisholm",
+    "composer": "William M. Runyan",
+    "source": "https://hymnary.org/text/great_is_thy_faithfulness_o_god_my_fathe",
     "verses": [
-      ["And can it be that I should gain", "an interest in the Savior’s blood?", "Died he for me, who caused his pain–", "for me, who caused his bitter death?", "Amazing love! How can it be", "that you, my Lord, should die for me?"],
-      ["He left his Father’s throne above–", "so free, so infinite his grace–", "emptied himself of all but love,", "and bled for Adam’s helpless race!", "What mercy this, immense and free,", "for, O my God, it found out me!"],
-      ["Long my imprisoned spirit lay", "fast bound in sin and nature’s night.", "Your sunrise turned that night to day;", "I woke– the dungeon flamed with light!", "My chains fell off, your voice I knew;", "I rose, went out, and followed you."],
-      ["No condemnation now I dread,", "for Christ, and all in him, is mine!", "Alive in him, my living Head,", "and clothed in righteousness divine,", "bold I approach the eternal throne", "and claim the crown, through Christ, my own."]
+      ["Great is Thy faithfulness, O God my Father,", "There is no shadow of turning with Thee;", "Thou changest not, Thy compassions, they fail not;", "As Thou hast been, Thou forever wilt be."],
+      ["Summer and winter, and springtime and harvest,", "Sun, moon and stars in their courses above,", "Join with all nature in manifold witness", "To Thy great faithfulness, mercy and love."],
+      ["Pardon for sin and a peace that endureth,", "Thine own dear presence to cheer and to guide;", "Strength for today and bright hope for tomorrow,", "Blessings all mine, with ten thousand beside!"]
     ],
-    "refrain": ["Amazing love! How can it be", "that you, my Lord, should die for me?!"],
-    "sequence": [1, "refrain", 2, "refrain", 3, "refrain", 4, "refrain"]
+    "refrain": ["Great is Thy faithfulness! Great is Thy faithfulness!", "Morning by morning new mercies I see;", "All I have needed Thy hand hath provided;", "Great is Thy faithfulness, Lord, unto me!"],
+    "sequence": [1, "refrain", 2, "refrain", 3, "refrain"]
   },
   "scripture": {
-    "reference": "Ephesians 5:22–33",
-    "translation": "ESV",
-    "firstVerse": 22,
+    "reference": "1 Thessalonians 5:14–18",
+    "translation": "NASB 1995",
+    "firstVerse": 14,
     "paragraphs": [
       [
-        "Wives, submit to your own husbands, as to the Lord.",
-        "For the husband is the head of the wife even as Christ is the head of the church, his body, and is himself its Savior.",
-        "Now as the church submits to Christ, so also wives should submit in everything to their husbands."
+        "We urge you, brethren, admonish the unruly, encourage the fainthearted, help the weak, be patient with everyone.",
+        "See that no one repays another with evil for evil, but always seek after that which is good for one another and for all people."
       ],
       [
-        "Husbands, love your wives, as Christ loved the church and gave himself up for her,",
-        "that he might sanctify her, having cleansed her by the washing of water with the word,",
-        "so that he might present the church to himself in splendor, without spot or wrinkle or any such thing, that she might be holy and without blemish.",
-        "In the same way husbands should love their wives as their own bodies. He who loves his wife loves himself.",
-        "For no one ever hated his own flesh, but nourishes and cherishes it, just as Christ does the church,",
-        "because we are members of his body."
-      ],
-      [
-        "“Therefore a man shall leave his father and mother and hold fast to his wife, and the two shall become one flesh.”",
-        "This mystery is profound, and I am saying that it refers to Christ and the church.",
-        "However, let each one of you love his wife as himself, and let the wife see that she respects her husband."
+        "Rejoice always;",
+        "pray without ceasing;",
+        "in everything give thanks; for this is God’s will for you in Christ Jesus."
       ]
     ],
-    "copyright": "Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved."
+    "copyright": "Scripture taken from the New American Standard Bible® (NASB®), Copyright © 1960, 1971, 1977, 1995 by The Lockman Foundation. Used by permission. All rights reserved. www.lockman.org"
   }
 }

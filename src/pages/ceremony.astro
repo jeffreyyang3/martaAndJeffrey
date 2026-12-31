@@ -23,7 +23,7 @@ const { hymn, scripture } = ceremony;
       <p>
         Words by {hymn.author}
         <br />
-        Planned musical arrangement by {hymn.arrangement}
+        Music by {hymn.composer}
       </p>
       {hymn.sequence.map((part) => (
         <div class="stanza">
@@ -44,9 +44,9 @@ const { hymn, scripture } = ceremony;
         const firstVerse = scripture.firstVerse + scripture.paragraphs
           .slice(0, index).reduce((count, paragraph) => count + paragraph.length, 0);
         return (
-          <p>
+          <p class="passage">
             {verses.map((verse, offset) => (
-              <span><sup>{firstVerse + offset}</sup> {verse}{" "}</span>
+              <span><sup>{firstVerse + offset}</sup>&nbsp;{verse}{" "}</span>
             ))}
           </p>
         );
@@ -108,8 +108,19 @@ const { hymn, scripture } = ceremony;
     margin: 0;
     color: #52695b;
   }
+  .passage sup {
+    font-size: 0.65em;
+    vertical-align: super;
+    line-height: 0;
+    color: #707070;
+    font-weight: 400;
+    margin-right: 0.1em;
+  }
   .stanza p {
     white-space: pre-line;
+  }
+  .passage,
+  .stanza p {
     font:
       1.2rem/1.65 Georgia,
       serif;
