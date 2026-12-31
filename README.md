@@ -41,7 +41,7 @@ git push origin main
 
 | Source | Purpose |
 | --- | --- |
-| `src/data/guests.json` | Each key combines First Name and Last Name from the December 30, 2026 CSV, regardless of RSVP. Table numbers and notes are placeholders. |
+| `src/data/guests.json` | Each key combines First Name and Last Name from the December 30, 2026 CSV, regardless of RSVP. Table numbers are placeholders. Use `$sync-welcome-notes` to update notes from the private Google Sheet. Published notes are public. |
 | `src/lib/guests.ts` | Validates records at build time, uses each key verbatim for display, normalizes names for search, sorts guests and groups tables numerically. |
 | `src/data/wedding.json` | Names and wedding date. |
 | `src/data/schedule.json` | Temporary event times and contextual links. |

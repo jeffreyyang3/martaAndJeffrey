@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sync Welcome Notes"
+  short_description: "Sync wedding notes from Google Sheets to the site"
+  default_prompt: "Use $sync-welcome-notes to validate and publish the latest wedding welcome notes."
