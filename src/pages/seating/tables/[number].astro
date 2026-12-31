@@ -24,21 +24,11 @@ const { table } = Astro.props;
     </p>
     <ul class="table-guests">
       {table.guests.map((guest) => (
-        <li data-table-guest={guest.key}>
-          {guest.name}
-          <small hidden>Your seat</small>
-        </li>
+        <li>{guest.name}</li>
       ))}
     </ul>
   </section>
 </Layout>
 <script>
   import "../../../scripts/seating-back";
-  const { guestKey } = document.documentElement.dataset;
-  const seat = Array.from(document.querySelectorAll<HTMLElement>("[data-table-guest]"))
-    .find((row) => row.dataset.tableGuest === guestKey);
-  if (seat) {
-    seat.classList.add("own-seat");
-    seat.querySelector("small")!.hidden = false;
-  }
 </script>

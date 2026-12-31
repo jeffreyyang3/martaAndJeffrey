@@ -61,17 +61,9 @@
 .table-guests li {
   border-top: 1px solid #dde5dc;
   display: flex;
-  justify-content: space-between;
   align-items: center;
   min-height: 58px;
-  gap: 1rem;
   padding: 0.65rem 0.4rem;
-}
-.table-guests small {
-  font: 0.875rem system-ui;
-}
-.own-seat {
-  background: #eef5ed;
 }
 .guest-page [hidden] {
   display: none;
