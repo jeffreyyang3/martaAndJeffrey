@@ -15,7 +15,7 @@ Run `npx astro check` for TypeScript and template diagnostics. Run `npm run buil
 
 ## Photo and video uploads
 
-Open `/photo/` after selecting a guest. Each upload uses the normalized guest name and a random UUID. The shared RSVP password unlocks signed forms locally. The browser remembers the forms until expiry or **Forget access**. Only the forms grant upload access. The selected name is self-reported.
+Open `/photo/` after selecting a guest. Each upload uses the normalized guest name and a random UUID. The shared RSVP password unlocks signed forms locally. The browser remembers the forms until they expire. Only the forms grant upload access. The selected name is self-reported.
 
 For a fresh seven-day window, run `npm run build:photos` in a shell with `WEDDING_PASSWORD` set. This calls `~/code/wedding-upload-generator`, which uses the dedicated signing key in macOS Keychain. The command updates `public/upload-policy.enc.json` and builds locally. Check the printed Pacific expiration time. Use the publishing steps below and include the encrypted file in the commit. Renew shortly before the wedding. Ordinary builds preserve the policy and never require the generator. Use port 4321 on localhost or 127.0.0.1 for local uploads.
 

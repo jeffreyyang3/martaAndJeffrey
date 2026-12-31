@@ -26,7 +26,6 @@ const form = get<HTMLFormElement>("unlock"),
   input = get<HTMLInputElement>("files");
 const send = get("send"),
   choose = get("choose"),
-  forget = get("forget"),
   list = get<HTMLUListElement>("queue");
 const notice = (text: string) =>
   (get<HTMLElement>("notice").textContent = text);
@@ -56,7 +55,7 @@ function lock(message = "") {
     localStorage.removeItem(storage);
   } catch {}
   form.hidden = false;
-  get<HTMLElement>("uploader").hidden = forget.hidden = true;
+  get<HTMLElement>("uploader").hidden = true;
   pass.value = "";
   pass.type = "password";
   get("show").textContent = "Show";
@@ -66,7 +65,7 @@ function unlock(value: Access) {
   access = value;
   form.hidden = true;
   pass.value = "";
-  get<HTMLElement>("uploader").hidden = forget.hidden = false;
+  get<HTMLElement>("uploader").hidden = false;
   clearTimeout(timer);
   timer = window.setTimeout(() => {
     if (!busy) lock("Please unlock again to continue.");
@@ -98,12 +97,6 @@ window.addEventListener("storage", (e) => {
 get("show").onclick = () => {
   pass.type = pass.type === "password" ? "text" : "password";
   get("show").textContent = pass.type === "password" ? "Show" : "Hide";
-};
-forget.onclick = () => {
-  jobs = [];
-  render();
-  lock("Access forgotten on this device.");
-  pass.focus();
 };
 const decode = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 form.onsubmit = async (event) => {
@@ -198,7 +191,7 @@ type Job = {
 };
 let jobs: Job[] = [];
 function render() {
-  choose.disabled = forget.disabled = busy;
+  choose.disabled = busy;
   send.hidden = busy || !jobs.some((j) => j.state === "Ready");
   send.textContent = "Upload selected";
   list.replaceChildren();
