@@ -54,7 +54,7 @@ The session stores only the original guest key under `jeffrey-marta:wedding:gues
 
 Cross-document View Transitions enhance normal navigation. A small render-blocking head module registers the lifecycle handlers before the first reveal. It is bundled as a standalone Vite entry and executes on the main thread. Seating routes slide according to their place in the flow, and returning to the seating chart restores the friend search. Browsers without these enhancements follow the same links. Reduced-motion preferences skip page transitions and shorten drawer animations.
 
-All production assets are same-origin. After the first page loads, a service worker caches the generated pages, scripts, styles, and images, starting with Schedule and Seating. Pages can open offline once their files have been saved. If a download fails, the worker retries missing files on a later page load or when the browser reconnects. A new deployment replaces the offline cache after tabs using the previous version close.
+All production assets are same-origin. After the first page loads, a service worker caches the generated pages, scripts, styles, and images, starting with Schedule and Seating. Pages can open offline once their files have been saved. If a download fails, the worker retries missing files on a later page load or when the browser reconnects. Once the new deployment is fully cached, it takes over open tabs without reloading them. The next navigation or refresh shows the updated page.
 
 The sidebar shows when the current browser is ready offline.
 

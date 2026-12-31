@@ -41,6 +41,7 @@ self.addEventListener("install", (event) => {
     // Keep the previous deployment available until its replacement is ready.
     await warmCache();
     if (!complete) throw new Error("Offline update is incomplete");
+    await self.skipWaiting();
   })());
 });
 
