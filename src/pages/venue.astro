@@ -3,7 +3,7 @@ import Layout from "../layouts/Layout.astro";
 
 const street = "10627 Old River School Rd";
 const city = "Downey, CA 90241";
-const mapQuery = encodeURIComponent(`${street}, ${city}`);
+const destination = encodeURIComponent(`${street}, ${city}`);
 ---
 
 <Layout title="Venue Information">
@@ -14,11 +14,11 @@ const mapQuery = encodeURIComponent(`${street}, ${city}`);
       {city}
     </address>
     <div class="map-links">
-      <a href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}>
-        Open in Google Maps
+      <a href={`https://www.google.com/maps/dir/?api=1&destination=${destination}`}>
+        Directions in Google Maps
       </a>
-      <a href={`https://maps.apple.com/search?query=${mapQuery}`}>
-        Open in Apple Maps
+      <a href={`https://maps.apple.com/directions?destination=${destination}`}>
+        Directions in Apple Maps
       </a>
     </div>
     <section aria-labelledby="wifi-heading">
